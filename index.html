@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regles Custom Jersey</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #000;
+      color: #fff;
+    }
+
+    /* Sticky Black Header */
+    .navbar {
+      background-color: #000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #222;
+    }
+
+    .logo img {
+      height: 32px;
+      display: block;
+    }
+
+    /* Desktop Navigation Links (hidden on mobile) */
+    .desktop-nav {
+      display: none;
+      gap: 24px;
+    }
+
+    .desktop-nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    .desktop-nav a:hover {
+      color: #e60000;
+    }
+
+    /* Hamburger Icon (Mobile) */
+    .menu-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background-color: #fff;
+    }
+
+    /* Mobile Dropdown Menu */
+    .dropdown-menu {
+      display: none;
+      background-color: #fff;
+      padding: 12px 10px 16px;
+      position: fixed;
+      top: 57px;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .dropdown-menu.active {
+      display: block;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      background-color: #ffcccc;
+      color: #000;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 11px 16px;
+      margin-bottom: 8px;
+      border-radius: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .dropdown-menu a:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Hero Image Container (solid background so fixed bg stays hidden here) */
+    .hero {
+      position: relative;
+      z-index: 2;
+      background-color: #000;
+    }
+
+    .hero picture,
+    .hero img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Static (Fixed) Background Wrapper - Works on Mobile & Desktop */
+    .fixed-bg-wrapper {
+      position: relative;
+    }
+
+    .fixed-bg-wrapper::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background-image: url('background.webp');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Keeps every section inside the wrapper ON TOP of the background */
+    .fixed-bg-wrapper > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Highlight Section: 25,000+ TEAM (Your Image) */
+    .team-highlight {
+      padding: 24px 12px 4px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .team-highlight img {
+      max-width: 100%;
+      width: auto;
+      height: 80px;
+      display: inline-block;
+    }
+
+    /* Looping Team Posters Carousel (MOBILE) */
+    .poster-marquee {
+      width: 100%;
+      overflow: hidden;
+      padding: 0 0 28px;
+      display: flex;
+    }
+
+    .poster-track {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+      padding-right: 10px; /* Must match gap */
+      animation: marqueeLoop 30s linear infinite; /* Higher = slower */
+    }
+
+ 
+
+    .poster-track img {
+      width: 155px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    @keyframes marqueeLoop {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    /* Promosi Section */
+    .promo-section {
+      padding: 0 12px 28px;
+      text-align: center;
+    }
+
+    .promo-title {
+       max-width: 100%;
+      width: auto;
+      height: 70px;
+      display: inline-block;
+      margin-bottom: 18px;
+    }
+
+    /* 2 Side-by-Side Promo Cards */
+    .promo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .promo-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+    }
+    /* Package Section (Horizontal Slider) */
+    .package-section {
+      padding: 0 0 28px;
+      text-align: center;
+    }
+
+    .package-title {
+       max-width: 100%;
+      width: auto; /* Controls heading image size on mobile */
+      height: 80px;
+      display: inline-block;
+      margin-bottom: 18px;
+    }
+
+    /* Swipeable / Scrollable Row */
+    .package-slider {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 4px 16px 8px;
+      -webkit-overflow-scrolling: touch; /* Smooth swipe on iPhone */
+      margin-bottom: 18px;
+    }
+
+    /* Hide scrollbar cleanly while keeping scroll working */
+    .package-slider::-webkit-scrollbar {
+      display: none;
+    }
+
+    .package-slider {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Clickable Package Card */
+    .package-card {
+      flex: 0 0 72%; /* Shows 1 main card + peek of the next card on mobile */
+      scroll-snap-align: start;
+      display: block;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .package-card:active {
+      transform: scale(0.97);
+    }
+
+    .package-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    /* Package Slider Arrows */
+    .slider-controls {
+      padding-right: 0;
+    }
+
+    .slider-btn {
+      background-color: #e60000;
+      color: #fff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 22px;
+      font-weight: bold;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    /* Package Slider Arrows (Matches your screenshot) */
+    /* Package Slider Arrows (Aligned Bottom Right) */
+    .slider-controls {
+      display: flex;
+      justify-content: flex-end; /* Moves arrows to the right side */
+      gap: 3px;                  /* Closer together like the second image */
+      margin-top: -25px;
+      padding-right: 16px;       /* Matches the right edge spacing */
+      position: relative;        /* Keeps arrows clickable above the cards */
+      z-index: 10;
+    }
+
+    .slider-btn {
+      background-color: rgba(120, 110, 110, 0.75); /* Semi-transparent grey circle */
+      color: #fff;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: background-color 0.2s, transform 0.15s;
+      
+    }
+
+    .slider-btn:hover {
+      background-color: rgba(155, 145, 145, 0.9);
+    }
+
+    .slider-btn:active {
+      transform: scale(0.92);
+    }
+
+    .slider-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: #fff;
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    /* WhatsApp Contact Section */
+    .whatsapp-section {
+      padding: 0 0 28px;
+      text-align: center;
+    }
+
+    /* Full-width white banner for your sentence image */
+    .wa-title-banner {
+      padding: 16px 16px;
+      padding: 0; /* Was 16px 16px */
+      margin-bottom: 18px;
+    }
+
+    .wa-title-banner img {
+      max-width: 100%;
+      width: 700px; /* Controls heading image size on mobile */
+      height: auto;
+      display: inline-block;
+    }
+
+    /* Stack of 3 WhatsApp Button Images */
+    .wa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 0 20px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .wa-btn {
+      display: block;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.15s ease;
+      text-decoration: none;
+    }
+
+    .wa-btn:active {
+      transform: scale(0.97);
+    }
+
+    .wa-btn img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    /* Design Catalogue Section */
+    .catalogue-section {
+      padding: 0 0 28px;
+      text-align: center;
+    }
+
+    /* Full-width dark heading banner */
+    .catalogue-title {
+     padding: 0;          /* Removes the top/bottom/left/right gap */
+      width: 100%;
+    }
+
+    .catalogue-title img {
+      max-width: 100%;
+      width: 800px; /* Controls heading image size on mobile */
+      height: auto;
+      display: inline-block;
+      margin-bottom: 18px;
+    }
+
+    /* Stacked Clickable Category Banners */
+    .catalogue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0; /* Seamless edge-to-edge stack like your screenshot */
+    }
+
+    .catalogue-item {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .catalogue-item:active {
+      opacity: 0.9;
+    }
+
+    .catalogue-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    /* In-House Production Section */
+    .production-section {
+      padding: 0 0 8px;
+      text-align: center;
+    }
+
+
+    /* Paragraph / intro sentence image below the dark banner */
+    .production-desc {
+      padding: 0;
+      width:100%
+    }
+
+    .production-desc img {
+      max-width: 100%;
+      width: 600px;
+      height: auto;
+      display: inline-block;
+    }
+
+    /* Infinite Right-to-Left Looping Process Cards */
+    .process-marquee {
+      width: 100%;
+      overflow: hidden;
+      padding: 8px 0 24px;
+      display: flex;
+    }
+
+    .process-track {
+      display: flex;
+      gap: 14px;
+      flex-shrink: 0;
+      padding-right: 14px; /* Must match gap */
+      animation: marqueeLoop 45s linear infinite; /* Higher = slower */
+    }
+
+    .process-marquee:hover .process-track {
+      animation-play-state: paused;
+    }
+
+    .process-track img {
+      width: 400px; /* Adjust card width on mobile */
+      height: auto;
+      border-radius: 14px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .trusted-desc {
+      padding: 0 0 10px;
+      width:100%;
+    }
+
+    .trusted-desc img {
+      max-width: 100%;
+      width: 600px;
+      height: auto;
+      display: inline-block;
+    }
+
+    /* Infinite Right-to-Left Logo Marquee */
+    .logo-marquee {
+      width: 100%;
+      overflow: hidden;
+      padding: 10px 0 24px;
+      display: flex;
+    }
+
+    .logo-track {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      padding-right: 20px;
+      animation: logoScroll 20s linear infinite; /* Lower = faster, Higher = slower */
+    }
+
+
+    .logo-track img {
+      width: 110px;
+      height: 50px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    @keyframes logoScroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+    /* FAQ / Soalan Lazim Section */
+    .faq-section {
+      padding: 0 0 40px;
+      text-align: center;
+    }
+
+    /* Dark top banner for your heading image */
+    .faq-title {
+
+      padding: 0;
+      width:100%;
+    }
+
+    .faq-title img {
+      max-width: 100%;
+      width: 600px;
+      height: auto;
+      display: inline-block;
+      margin-bottom: 18px;
+    }
+
+    /* FAQ List Container */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 0 16px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      width: 100%;
+      text-align: left;
+    }
+
+    /* Clickable Question Image Button */
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: block;
+      transition: transform 0.15s ease;
+    }
+
+    .faq-question:active {
+      transform: scale(0.98);
+    }
+
+    .faq-question img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    /* Hidden Answer Box (smooth slide open/close) */
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      background-color: rgba(20, 20, 20, 0.9);
+      border-radius: 0 0 10px 10px;
+      margin-top: -6px;
+      padding: 0 14px;
+    }
+
+    .faq-item.active .faq-answer {
+      padding: 14px 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-top: none;
+    }
+
+    /* If you use an image for the answer */
+    .faq-answer img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    /* If you use text for the answer */
+    .faq-answer p {
+      color: #fff;
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0;
+    }
+    /* Footer Section */
+    .site-footer {
+      background-color: #000;
+      padding: 36px 16px 40px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid #222;
+    }
+
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border: 2px solid #fff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      transition: background-color 0.2s, color 0.2s, transform 0.15s;
+    }
+
+    .social-icon:hover {
+      background-color: #fff;
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    .social-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .footer-copy {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+    }
+
+    .footer-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: #e60000;
+    }
+
+    .footer-links span {
+      color: #fff;
+    }
+
+    /* Policy Popup Modal (Black & Red Theme) */
+    .policy-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.88);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .policy-modal.active {
+      display: flex;
+    }
+
+    .policy-modal-content {
+      background: linear-gradient(180deg, #161616 0%, #0a0a0a 100%);
+      border: 1.5px solid #e60000;
+      border-radius: 14px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 0 0 24px;
+      position: relative;
+      text-align: left;
+      color: #fff;
+      box-shadow: 0 0 28px rgba(230, 0, 0, 0.25);
+    }
+
+    /* Red Header Bar inside Modal */
+    .policy-header {
+      background: linear-gradient(90deg, #e60000 0%, #660000 100%);
+      padding: 16px 46px 16px 20px;
+      border-radius: 12px 12px 0 0;
+      margin-bottom: 18px;
+    }
+
+    .policy-header h2 {
+      color: #fff;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .policy-header span {
+      color: #ffcccc;
+      font-size: 12px;
+      font-weight: 600;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .policy-body {
+      padding: 0 22px;
+    }
+
+    .policy-section {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .policy-section:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .policy-section h3 {
+      color: #ff2a2a;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .policy-section p,
+    .policy-section li {
+      color: #e6e6e6;
+      font-size: 13.5px;
+      line-height: 1.6;
+      text-align: justify;      /* Evens out left & right edges */
+      text-align-last: left;
+    }
+
+    .policy-section ol {
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+
+    .policy-section li {
+      margin-bottom: 6px;
+    }
+
+    .policy-note {
+      color: #ffb3b3;
+      font-size: 12.5px;
+      font-style: italic;
+      margin-top: 6px;
+      display: block;
+    }
+
+    .policy-close {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .policy-close:hover {
+      color: #ffcccc;
+    }
+    /* Floating WhatsApp Widget Container */
+    .wa-float-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1500;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Popup Card */
+    .wa-popup {
+      display: none;
+      width: 310px;
+      background-color: #141414;
+      border: 1.5px solid #25d366;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      margin-bottom: 12px;
+      animation: waFadeUp 0.2s ease;
+    }
+
+    .wa-popup.active {
+      display: block;
+    }
+
+    @keyframes waFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .wa-popup-header {
+      position: relative;
+      background-color: #075e54;
+      color: #fff;
+      padding: 12px 36px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .wa-popup-header h4 {
+      font-size: 14px;
+      font-weight: 800;
+      justify-content: center;
+      margin: 0;
+    }
+
+    .wa-popup-header span {
+      font-size: 11px;
+      color: #d9fdd3;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .wa-popup-close {
+      position: absolute;           /* Pins the X button without pushing the text left */
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .wa-popup-list {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Full-width clickable image card */
+    .wa-agent-btn {
+      display: block;
+      border: 1px solid #333;
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .wa-agent-btn:hover {
+      border-color: #25d366;
+      transform: scale(1.02);
+    }
+
+    .wa-agent-btn img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Floating Circle Button */
+    .wa-float-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background-color: #25d366;
+      border: none;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-left: auto;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wa-float-btn:hover {
+      transform: scale(1.07);
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.6);
+    }
+
+    .wa-float-btn svg {
+      width: 32px;
+      height: 32px;
+      fill: #fff;
+    }
+    /* Nested Contact Us Sub-Dropdown */
+.mobile-contact-group {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.mobile-contact-toggle {
+  width: 100% !important;
+  background-color:  #ffcccc !important; /* Matches the light pink box */
+  border: none !important;
+  border-radius: 6px !important;        /* Rounded corners like the others */
+  color: #111 !important;               /* Dark text */
+  font-size: 14px !important;           /* Matches your other menu items */
+  font-family: inherit !important;
+  font-weight: 800 !important;
+  padding: 12px 16px !important;
+  display: flex !important;
+  justify-content: flex-start !important; /* Keeps ">" right next to CONTACT US */
+  align-items: center !important;
+  gap: 6px !important;                    /* Small space between text and ">" */
+  cursor: pointer !important;
+  text-align: left !important;
+}
+
+.mobile-contact-toggle .arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+  font-size: 14px;
+}
+
+.mobile-contact-toggle.open .arrow {
+  transform: rotate(90deg);
+}
+
+/* Hidden by default */
+.mobile-sales-dropdown {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 16px 14px;
+  background-color: #0e0e0e;
+}
+
+/* Shown when toggled */
+.mobile-sales-dropdown.active {
+  display: flex !important;
+}
+
+/* Override .dropdown-menu a so images fill cleanly with no extra space */
+.dropdown-menu a.mobile-sales-card {
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid #333 !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  background: none !important;
+  text-decoration: none !important;
+}
+
+.dropdown-menu a.mobile-sales-card img {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+}
+.dropdown-menu a.mobile-package-link {
+  background-color: #1a1a1a !important;
+  color: #fff !important;
+  border: 1px solid #333 !important;
+  margin-bottom: 0 !important;
+  font-size: 13px !important;
+  padding: 10px 14px !important;
+}
+
+.dropdown-menu a.mobile-package-link:hover {
+  border-color: #e60000 !important;
+  color: #e60000 !important;
+}
+    /* ==============================
+       DESKTOP VIEW (768px and wider)
+       Scaled down for a cleaner look
+       ============================== */
+    @media (min-width: 768px) {
+      .navbar {
+        padding: 12px 36px;
+      }
+
+      .logo img {
+        height: 34px;
+      }
+
+      /* Show horizontal nav, hide mobile button & dropdown */
+      .desktop-nav {
+        display: flex;
+      }
+
+      .menu-btn,
+      .dropdown-menu {
+        display: none !important;
+      }
+
+      /* Smaller 25,000+ TEAM image */
+      .team-highlight {
+        padding: 36px 36px;
+      }
+
+      .team-highlight img {
+        width: 400px;
+      }
+
+      /* Smaller looping posters on desktop */
+      .poster-marquee {
+        padding: 8px 0 36px;
+      }
+
+      .poster-track {
+        gap: 16px;
+      }
+
+      .poster-track img {
+        width: 185px;
+        border-radius: 10px;
+      }
+
+      /* Smaller Promosi section */
+      .promo-section {
+        padding: 28px 36px 48px;
+      }
+
+      .promo-title {
+        width: 360px;
+        margin-bottom: 22px;
+      }
+
+      .promo-grid {
+        gap: 18px;
+        max-width: 680px;
+      }
+
+      .promo-grid img {
+        border-radius: 16px;
+      }
+      /* Package Section on Desktop */
+      .package-section {
+        padding: 36px 36px 56px;
+      }
+
+      .package-title {
+        width: 380px;
+        margin-bottom: 24px;
+      }
+
+      .package-slider {
+        gap: 18px;
+        padding: 4px 0 16px;
+      }
+
+      .package-card {
+        flex: 0 0 240px; /* Fixed card width on desktop so multiple show side-by-side */
+        border-radius: 18px;
+      }
+
+      .package-card:hover {
+        transform: translateY(-4px);
+      }
+      /* WhatsApp Section on Desktop */
+      .whatsapp-section {
+        padding: 0 0 60px;
+      }
+
+      .wa-title-banner {
+        padding: 0;
+        margin-bottom: 32px;
+      }
+
+      .wa-title-banner img {
+        width: 460px;
+        display: block; /* Removes the tiny invisible gap under inline images */
+        margin: 0 auto; /* Keeps it centered */
+      }
+
+      .wa-list {
+        gap: 16px;
+        max-width: 460px;
+      }
+
+      .wa-btn:hover {
+        transform: translateY(-2px);
+      }
+      /* Design Catalogue Section on Desktop */
+      .catalogue-section {
+        padding: 0 0 60px;
+      }
+
+      .catalogue-title {
+        padding: 24px 36px;
+      }
+
+      .catalogue-title img {
+        width: 440px;
+      }
+
+      .catalogue-list {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .catalogue-item:hover {
+        opacity: 0.92;
+      }
+      /* In-House Production Section on Desktop */
+      .production-section {
+        padding: 0 0 60px;
+      }
+
+      .production-title {
+        padding: 28px 36px;
+      }
+
+      .production-title img {
+        width: 420px;
+      }
+
+      .production-desc {
+        padding: 32px 36px 28px;
+      }
+
+      .production-desc img {
+        width: 560px;
+      }
+
+      .process-track {
+        gap: 20px;
+      }
+
+      .process-track img {
+        width: 300px; /* Card width on desktop */
+        border-radius: 16px;
+      }
+      /* Trusted By / Client Logos Section on Desktop */
+      .trusted-section {
+        padding: 0 0 28px;
+      }
+
+      .trusted-title {
+        padding: 28px 36px;
+      }
+
+      .trusted-title img {
+        width: 480px;
+      }
+
+      .trusted-desc {
+        padding: 18px 16px 18px;
+      }
+
+      .trusted-desc img {
+        width: 640px;
+      }
+
+     .logo-track {
+        gap: 32px;
+        padding-right: 32px;
+      }
+
+      .logo-track img {
+        width: 140px;
+        height: 75px;
+      }
+      /* FAQ Section on Desktop */
+      .faq-section {
+        padding: 0 0 28px;
+      }
+
+      .faq-title {
+        padding: 28px 36px;
+        margin-bottom: 18px;
+      }
+
+      .faq-title img {
+        width: 460px;
+      }
+
+      .faq-list {
+        max-width: 680px;
+        gap: 14px;
+      }
+      .wa-float-container {
+        bottom: 16px;
+        right: 16px;
+      }
+
+      .wa-popup {
+        width: 260px;
+      }
+
+      .wa-float-btn {
+        width: 54px;
+        height: 54px;
+      }
+    }
+    
+  </style>
+</head>
+<!-- Supabase SDK Library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SUPABASE_URL = 'https://xvwbaeyufbsplvipfxug.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_NjNMCjav0LR3GILUCVJyRg_oLOA4qI7';
+
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // Detect traffic source from URL (?src=instagram) or referrer
+  function detectSource() {
+    const params = new URLSearchParams(window.location.search);
+    const src = params.get('src') || params.get('utm_source');
+    if (src) return src.toLowerCase();
+
+    const ref = document.referrer.toLowerCase();
+    if (ref.includes('instagram')) return 'instagram';
+    if (ref.includes('tiktok')) return 'tiktok';
+    if (ref.includes('facebook') || ref.includes('fb.')) return 'facebook';
+    return 'direct';
+  }
+
+  // 1. Log Page View on Load
+  async function trackPageView() {
+    try {
+      const { error } = await supabaseClient
+        .from('page_analytics')
+        .insert([{
+          event_type: 'page_view',
+          target_sales: null,
+          source: detectSource()
+        }]);
+
+      if (error) console.error('Page View Error:', error);
+      else console.log('✅ Page view logged.');
+    } catch (err) {
+      console.error('Page View Exception:', err);
+    }
+  }
+
+  // 2. Log WhatsApp Click (safe for mobile & TikTok in-app browser)
+  function trackWhatsAppClick(event, salespersonName, fallbackUrl) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    let targetUrl = fallbackUrl;
+    if (!targetUrl && event) {
+      const anchor = event.target.closest('a');
+      if (anchor) targetUrl = anchor.href;
+    }
+
+    const menu = document.getElementById('dropdownMenu');
+    if (menu) menu.classList.remove('active');
+
+    const waPopup = document.getElementById('waPopup');
+    if (waPopup) waPopup.classList.remove('active');
+
+    fetch(`${SUPABASE_URL}/rest/v1/page_analytics`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_KEY,
+        'Authorization': `Bearer ${SUPABASE_KEY}`,
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({
+        event_type: 'whatsapp_click',
+        target_sales: salespersonName,
+        source: detectSource()
+      }),
+      keepalive: true
+    }).catch(err => console.error('Fetch error:', err));
+
+    if (targetUrl) {
+      setTimeout(() => {
+        window.location.href = targetUrl;
+      }, 100);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', trackPageView);
+</script>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <a href="#home" class="logo">
+      <img src="logo regles.webp" alt="Regles Custom Jersey" />
+    </a>
+
+    <!-- Desktop Menu -->
+    <nav class="desktop-nav">
+      <a href="#home">HOME</a>
+      <a href="#package">PACKAGE</a>
+      <a href="#catalogue">DESIGN CATALOGUE</a>
+      <a href="#order-policy">ORDER POLICY</a>
+      <a href="#design-policy">DESIGN POLICY</a>
+      <a href="#contact">CONTACT</a>
+</div>
+    </nav>
+
+    <!-- Mobile Hamburger Button -->
+    <button class="menu-btn" id="menuToggle" aria-label="Toggle Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Mobile Dropdown Menu -->
+  <nav class="dropdown-menu" id="dropdownMenu">
+    <a href="#home">HOME &gt;</a>
+    <a href="about us.html">ABOUT US &gt;</a>
+    <div class="mobile-contact-group">
+  <button type="button" class="mobile-contact-toggle" id="mobilePackageToggle">
+    PACKAGE <span class="arrow">&gt;</span>
+  </button>
+
+  <div class="mobile-sales-dropdown" id="mobilePackageDropdown">
+    <a href="package-fullset.html" class="mobile-package-link">PACKAGE FULLSET</a>
+    <a href="package-contingent.html" class="mobile-package-link">PACKAGE CONTINGENT</a>
+    <a href="package-event.html" class="mobile-package-link">PACKAGE EVENT</a>
+    <a href="package-running.html" class="mobile-package-link">PACKAGE RUNNING</a>
+    <a href="package-sekolah.html" class="mobile-package-link">PACKAGE SEKOLAH</a>
+  </div>
+</div>
+    <div class="mobile-contact-group">
+  <button type="button" class="mobile-contact-toggle" id="mobileCatalogueToggle">
+    DESIGN CATALOGUE <span class="arrow">&gt;</span>
+  </button>
+
+  <div class="mobile-sales-dropdown" id="mobileCatalogueDropdown">
+    <a href="sport.html" class="mobile-package-link">SPORT</a>
+    <a href="formal.html" class="mobile-package-link">FORMAL</a>
+    <a href="team.html" class="mobile-package-link">TEAM</a>
+    <a href="tracksuit.html" class="mobile-package-link">TRACKSUIT</a>
+    <a href="muslimah.html" class="mobile-package-link">MUSLIMAH</a>
+    <!-- Add or rename links below to match your exact HTML files -->
+  </div>
+</div>
+    <a href="#order-policy">ORDER POLICY &gt;</a>
+    <a href="#design-policy">DESIGN POLICY &gt;</a>
+
+    <div class="mobile-contact-group">
+      <button type="button" class="mobile-contact-toggle" id="mobileContactToggle">
+        CONTACT US <span class="arrow">&gt;</span>
+      </button>
+
+      <div class="mobile-sales-dropdown" id="mobileSalesDropdown">
+        <!-- Team Sales 1: Syazwan -->
+        <a href="https://wa.me/60193426243?text=Salam%20Regles%20Syazwan,%20saya%20nak%20tanya%20tentang%20custom%20jersey." 
+          onclick="trackWhatsAppClick(event, 'Regles Syazwan', this.href)" 
+          target="_blank" rel="noopener" class="mobile-sales-card">
+          <img src="ws wan.webp" alt="Regles Syazwan - 019 342 6243" />
+        </a>
+
+        <!-- Team Sales 2: Nasrul -->
+        <a href="https://wa.me/601161046136?text=Salam%20Regles%20Nasrul,%20saya%20nak%20tanya%20tentang%20custom%20jersey." 
+          onclick="trackWhatsAppClick(event, 'Regles Nasrul', this.href)" 
+          target="_blank" rel="noopener" class="mobile-sales-card">
+          <img src="ws loh.webp" alt="Regles Nasrul - 011 6104 6136" />
+        </a>
+
+        <!-- Team Sales 3: Akid -->
+        <a href="https://wa.me/601127357561?text=Salam%20Regles%20Akid,%20saya%20nak%20tanya%20tentang%20custom%20jersey." 
+          onclick="trackWhatsAppClick(event, 'Regles Akid', this.href)" 
+          target="_blank" rel="noopener" class="mobile-sales-card">
+          <img src="ws akid.webp" alt="Regles Akid - 011 2735 7561" />
+        </a>
+      </div>
+    </div> <!-- This closes .mobile-contact-group -->
+  </nav>
+
+  <!-- Hero Section (Auto-swaps Desktop & Mobile Images) -->
+  <section class="hero" id="home">
+    <picture>
+      <!-- Desktop image (shows when screen is 768px or wider) -->
+      <source media="(min-width: 768px)" srcset="hero background mobile.webp">
+      <!-- Mobile image (default) -->
+      <img src="hero background mobile.webp" alt="Your Team. Your Identity. Custom Your Jersey Now">
+    </picture>
+  </section>
+
+  <!-- Static Background Wrapper (put future sections inside here too) -->
+  <div class="fixed-bg-wrapper">
+
+    <!-- Highlight Section (Your Image) -->
+    <section class="team-highlight">
+      <img src="25000 team.webp" alt="25,000+ TEAM" />
+    </section>
+
+    <!-- Looping 16 Team Posters -->
+    <section class="poster-marquee">
+      <div class="poster-track" id="posterTrack">
+        <img src="poster 1.webp" alt="Team Poster 1" />
+        <img src="poster 2.webp" alt="Team Poster 2" />
+        <img src="poster 3.webp" alt="Team Poster 3" />
+        <img src="poster 4.webp" alt="Team Poster 4" />
+        <img src="poster 5.webp" alt="Team Poster 5" />
+        <img src="poster 6.webp" alt="Team Poster 6" />
+        <img src="poster 7.webp" alt="Team Poster 7" />
+        <img src="poster 8.webp" alt="Team Poster 8" />
+        <img src="poster 9.webp" alt="Team Poster 9" />
+        <img src="poster 10.webp" alt="Team Poster 10" />
+        <img src="poster 11.webp" alt="Team Poster 11" />
+        <img src="poster 12.webp" alt="Team Poster 12" />
+        <img src="poster 13.webp" alt="Team Poster 13" />
+        <img src="poster 14.webp" alt="Team Poster 14" />
+        <img src="poster 15.webp" alt="Team Poster 15" />
+        <img src="poster 16.webp" alt="Team Poster 16" />
+      </div>
+    </section>
+
+    <!-- Promosi Section -->
+    <section class="promo-section" id="package">
+      <img src="promo sentence.webp" alt="Pelbagai Pilihan Promosi" class="promo-title" />
+
+      <div class="promo-grid">
+        <img src="promo postage .webp" alt="Promosi Postage" />
+        <img src="promo ramadhan.webp" alt="Promosi Ramadhan" />
+      </div>
+    </section>
+    <!-- Package Section -->
+    <section class="package-section" id="package-list">
+      <!-- Your "SUSAH NAK BUAT PILIHAN? PACKAGE" heading image -->
+      <img src="package sentence.webp" alt="Package" class="package-title" />
+
+      <!-- Slidable & Clickable Package Cards -->
+      <div class="package-slider" id="packageSlider">
+        <a href="package-fullset.html" class="package-card">
+          <img src="package fullset.webp" alt="Package Fullset" />
+        </a>
+        <a href="package-contingent.html" class="package-card">
+          <img src="package contingent.webp" alt="Package Contingent" />
+        </a>
+        <a href="package-event.html" class="package-card">
+          <img src="package event.webp" alt="Package Event" />
+        </a>
+        <a href="package-running.html" class="package-card">
+          <img src="package running.webp" alt="Package Running" />
+        </a>
+        <a href="package-sekolah.html" class="package-card">
+          <img src="package school.webp" alt="Package Sekolah" />
+        </a>
+      </div>
+      <!-- Back & Next Arrows -->
+      <div class="slider-controls">
+        <button class="slider-btn" id="pkgPrev" aria-label="Previous Package">
+          <svg viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="slider-btn" id="pkgNext" aria-label="Next Package">
+          <svg viewBox="0 0 24 24">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+    <!-- WhatsApp Contact Section -->
+    <section class="whatsapp-section" id="contact">
+      <!-- Your "Nak Tahu Promosi Apa Sekarang?" image on white strip -->
+      <div class="wa-title-banner">
+        <img src="whatsapp sentence.webp" alt="Nak Tahu Promosi Apa Sekarang?" />
+      </div>
+
+      <!-- 3 Clickable WhatsApp Button Images (TikTok-safe links) -->
+      <div class="wa-list">
+        <a href="https://wa.me/60193426243?text=Hi%20Regles%20Syazwan,%20saya%20nak%20custom%20jersey" 
+          onclick="trackWhatsAppClick(event, 'Regles Syazwan', this.href)"
+          class="wa-btn" rel="noopener">
+          <img src="ws wan.webp" alt="Regles Syazwan - 019 342 6243" />
+        </a>
+        <a href="https://wa.me/601161046136?text=Hi%20Regles%20Nasrul,%20saya%20nak%20custom%20jersey" 
+          onclick="trackWhatsAppClick(event, 'Regles Nasrul', this.href)"
+          class="wa-btn" rel="noopener">
+          <img src="ws loh.webp" alt="Regles Nasrul - 011 6104 6136" />
+        </a>
+        <a href="https://wa.me/601127357561?text=Hi%20Regles%20Akid,%20saya%20nak%20custom%20jersey" 
+          onclick="trackWhatsAppClick(event, 'Regles Akid', this.href)"
+          class="wa-btn" rel="noopener">
+          <img src="ws akid.webp" alt="Regles Akid - 011 2735 7561" />
+        </a>
+      </div>
+    </section>
+    <!-- Design Catalogue Section -->
+    <section class="catalogue-section" id="catalogue">
+      <!-- Your "2,000 PILIHAN DESIGN" heading image -->
+      <div class="catalogue-title">
+        <img src="catalogue.webp" alt="2,000 Pilihan Design" />
+      </div>
+
+      <!-- 5 Stacked Clickable Catalogue Banner Images -->
+      <div class="catalogue-list">
+        <a href="sport.html" class="catalogue-item">
+          <img src="sport.webp" alt="Sport" />
+        </a>
+        <a href="formal.html" class="catalogue-item">
+          <img src="formal.webp" alt="Formal" />
+        </a>
+        <a href="team.html" class="catalogue-item">
+          <img src="team.webp" alt="Team" />
+        </a>
+        <a href="tracksuit.html" class="catalogue-item">
+          <img src="tracksuit.webp" alt="Tracksuit" />
+        </a>
+        <a href="catalogue-muslimah.html" class="catalogue-item">
+          <img src="muslimah.webp" alt="Muslimah" />
+        </a>
+      </div>
+    </section>
+    <!-- WhatsApp Contact Section -->
+    <section class="whatsapp-section" id="contact">
+      <!-- Your "Nak Tahu Promosi Apa Sekarang?" image on white strip -->
+      <div class="wa-title-banner">
+        <img src="ws sentence.webp" alt="Nak Tahu Promosi Apa Sekarang?" />
+      </div>
+
+      <!-- 3 Clickable WhatsApp Button Images (TikTok-safe links) -->
+      <div class="wa-list">
+        <a href="https://wa.me/60193426243?text=Hi%20Regles%20Syazwan,%20saya%20nak%20custom%20jersey" 
+          onclick="trackWhatsAppClick(event, 'Regles Syazwan', this.href)"
+          class="wa-btn" rel="noopener">
+          <img src="ws wan.webp" alt="Regles Syazwan - 019 342 6243" />
+        </a>
+        <a href="https://wa.me/601161046136?text=Hi%20Regles%20Nasrul,%20saya%20nak%20custom%20jersey" 
+          onclick="trackWhatsAppClick(event, 'Regles Nasrul', this.href)"
+          class="wa-btn" rel="noopener">
+          <img src="ws loh.webp" alt="Regles Nasrul - 011 6104 6136" />
+        </a>
+        <a href="https://wa.me/601127357561?text=Hi%20Regles%20Akid,%20saya%20nak%20custom%20jersey" 
+          onclick="trackWhatsAppClick(event, 'Regles Akid', this.href)"
+          class="wa-btn" rel="noopener">
+          <img src="ws akid.webp" alt="Regles Akid - 011 2735 7561" />
+        </a>
+      </div>
+    </section>
+    <!-- 100% In-House Production Section -->
+    <section class="production-section" id="production">
+      
+
+      <!-- Your intro paragraph image ("Kami pakar dalam penghasilan...") -->
+      <div class="production-desc">
+        <img src="in house sentence.webp" alt="Kami pakar dalam penghasilan jersi sublimation berkualiti tinggi" />
+      </div>
+
+      <!-- Looping Process Card Images (moves right to left) -->
+      <div class="process-marquee">
+        <div class="process-track" id="processTrack">
+          <img src="process1.webp" alt="Proses Heat Transfer" />
+          <img src="process2.webp" alt="Proses Memotong" />
+          <img src="process3.webp" alt="Proses Jahit" />
+          <img src="process4.webp" alt="Proses Quality Control" />
+          <img src="process5.webp" alt="Proses Quality Control" />
+          <img src="process6.webp" alt="Proses Quality Control" />
+        </div>
+      </div>
+    </section>
+    <!-- Trusted By / Client Logos Section -->
+    <section class="trusted-section" id="trusted">
+    
+
+      <!-- Your intro paragraph image ("Kualiti hasil kerja Regles...") -->
+      <div class="trusted-desc">
+        <img src="trusted by sentence.webp" alt="Kualiti hasil kerja Regles Custom Jersey telah teruji" />
+      </div>
+
+     <!-- Looping 24 Client Logos (moves right to left) -->
+      <div class="logo-marquee">
+        <div class="logo-track" id="logoTrack">
+          <img src="logo1.webp" alt="Logo 1" />
+          <img src="logo2.webp" alt="Logo 2" />
+          <img src="logo3.webp" alt="Logo 3" />
+          <img src="logo4.webp" alt="Logo 4" />
+          <img src="logo5.webp" alt="Logo 5" />
+          <img src="logo7.webp" alt="Logo 7" />
+          <img src="logo8.webp" alt="Logo 8" />
+          <img src="logo9.webp" alt="Logo 9" />
+          <img src="logo10.webp" alt="Logo 10" />
+          <img src="logo11.webp" alt="Logo 11" />
+          <img src="logo12.webp" alt="Logo 12" />
+          <img src="logo13.webp" alt="Logo 13" />
+          <img src="logo14.webp" alt="Logo 14" />
+          <img src="logo15.webp" alt="Logo 15" />
+          <img src="logo16.webp" alt="Logo 16" />
+          <img src="logo17.webp" alt="Logo 17" />
+          <img src="logo18.webp" alt="Logo 18" />
+          <img src="logo19.webp" alt="Logo 19" />
+          <img src="logo20.webp" alt="Logo 20" />
+          <img src="logo21.webp" alt="Logo 21" />
+          <img src="logo22.webp" alt="Logo 22" />
+          <img src="logo23.webp" alt="Logo 23" />
+          <img src="logo24.webp" alt="Logo 24" />
+        </div>
+      </div>
+    </section>
+    <!-- FAQ / Soalan Lazim Section -->
+    <section class="faq-section" id="faq">
+      <!-- Your "ADA SOALAN? SOALAN LAZIM" heading image -->
+      <div class="faq-title">
+        <img src="soalan lazim.webp" alt="Soalan Lazim" />
+      </div>
+
+      <div class="faq-list">
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <img src="soalan1.webp" alt="Berapakah kuantiti minimum untuk custom jersi di Regles?" />
+          </button>
+          <div class="faq-answer">
+            <!-- You can use text <p>...</p> OR an image <img src="faq a1.webp" alt="Jawapan 1"> -->
+            <p>Kuantiti minimum untuk tempahan custom jersi di Regles ialah <strong>5 helai</strong> sahaja.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <img src="soalan2.webp" alt="Berapa hari tempoh masa yang diambil untuk siapkan tempahan baju di Regles?" />
+          </button>
+          <div class="faq-answer">
+            <p>Tempoh penyediaan design baju adalah <strong>2–4 hari</strong> bekerja, manakala tempoh penghasilan dan penyiapan baju mengambil masa <strong>7-10 hari bekerja</strong> selepas deposit production dijelaskan mengikut que job semasa.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <img src="soalan3.webp" alt="Kalau nak tambah nama, nombor atau logo kena caj tambahan ke di Regles?" />
+          </button>
+          <div class="faq-answer">
+            <p>Tiada caj tambahan untuk penambahan nama, nombor, atau logo (sublimation).</p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <img src="soalan4.webp" alt="Senarai harga baju ni dikira macam mana?" />
+          </button>
+          <div class="faq-answer">
+            <p>Harga dikira berdasarkan jenis pakej, pilihan material, serta kuantiti tempahan anda, sila hubungi teamsales kami untuk maklumat yang lebih lanjut.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+     <!-- WhatsApp Contact Section -->
+    <section class="whatsapp-section" id="contact">
+      <!-- Your "Nak Tahu Promosi Apa Sekarang?" image on white strip -->
+      <div class="wa-title-banner">
+        <img src="ws sentence.webp" alt="Nak Tahu Promosi Apa Sekarang?" />
+      </div>
+
+      <!-- 3 Clickable WhatsApp Button Images (TikTok-safe links) -->
+      <div class="wa-list">
+        <a href="https://wa.me/60193426243?text=Hi%20Regles%20Syazwan,%20saya%20nak%20custom%20jersey" 
+          onclick="trackWhatsAppClick(event, 'Regles Syazwan', this.href)"
+          class="wa-btn" rel="noopener">
+          <img src="ws wan.webp" alt="Regles Syazwan - 019 342 6243" />
+        </a>
+        <a href="https://wa.me/601161046136?text=Hi%20Regles%20Nasrul,%20saya%20nak%20custom%20jersey" 
+          onclick="trackWhatsAppClick(event, 'Regles Nasrul', this.href)"
+          class="wa-btn" rel="noopener">
+          <img src="ws loh.webp" alt="Regles Nasrul - 011 6104 6136" />
+        </a>
+        <a href="https://wa.me/601127357561?text=Hi%20Regles%20Akid,%20saya%20nak%20custom%20jersey" 
+          onclick="trackWhatsAppClick(event, 'Regles Akid', this.href)"
+          class="wa-btn" rel="noopener">
+          <img src="ws akid.webp" alt="Regles Akid - 011 2735 7561" />
+        </a>
+      </div>
+    </section>
+
+  </div>
+  <!-- Footer Section -->
+  <footer class="site-footer">
+    <div class="footer-socials">
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/profile.php?id=61591928039305" class="social-icon" aria-label="Facebook" rel="noopener">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+        </svg>
+      </a>
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/regles.sport" class="social-icon" aria-label="Instagram" rel="noopener">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+      </a>
+      <!-- TikTok -->
+      <a href="https://www.tiktok.com/@regles.official" class="social-icon" aria-label="TikTok" rel="noopener">
+        <svg viewBox="0 0 24 24">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+        </svg>
+      </a>
+    </div>
+
+    <p class="footer-copy">&copy; 2026 Regles Sdn. Bhd. [1545365-P]</p>
+
+    <div class="footer-links">
+      <a id="openOrderPolicy">Order Policy</a>
+      <span>|</span>
+      <a id="openDesignPolicy">Design Policy</a>
+    </div>
+  </footer>
+
+ <!-- Order Policy Modal -->
+  <div class="policy-modal" id="orderPolicyModal">
+    <div class="policy-modal-content">
+      <button class="policy-close" data-close="orderPolicyModal" aria-label="Close">&times;</button>
+      <div class="policy-header">
+        <h2>REGLES ORDER POLICY</h2>
+        <span>Regles Custom Jersey • Order Policy 2027</span>
+      </div>
+      <div class="policy-body">
+        <div class="policy-section">
+          <h3>1. DESIGN DETAILING</h3>
+          <p>Rujuk kepada poster Design Policy untuk proses ini.</p>
+        </div>
+
+        <div class="policy-section">
+          <h3>2. SUBMIT ORDER</h3>
+          <ol type="i">
+            <li>Setelah anda bersetuju dengan design yang telah designer REGLES siapkan, anda perlu menghantar butiran tempahan kepada teamsales REGLES seperti saiz dan bilangan baju. Anda perlu mengisi butiran mengikut cara yang teamsales kami jelaskan. Anda tidak dibenarkan melakukan sebarang penukaran selepas teamsales kami telah mengeluarkan notis detail order.</li>
+            <li>Harga keseluruhan tempahan adalah tidak termasuk dengan kos postage.</li>
+            <li>Tambahan tempahan selepas tempahan pertama siap akan dikira sebagai tempahan baru (duedate berbeza).</li>
+            <li>Deposit RM50 akan terbatal jika anda tidak meneruskan tempahan dalam masa 30 hari.</li>
+            <li>Tempahan tidak akan dihantar selagi baki bayaran tidak dijelaskan. Tempahan yang telah siap perlu diselesaikan baki bayaran selewat-lewatnya 14 hari. Tambahan caj sebanyak 50% dari jumlah baki akan dikenakan jika bayaran dilakukan selepas tempoh tersebut.</li>
+          </ol>
+        </div>
+
+        <div class="policy-section">
+          <h3>3. DEPOSIT 70%</h3>
+          <p>Anda perlu menjelaskan wang deposit sebanyak 70% daripada jumlah keseluruhan tempahan sebelum pihak REGLES teruskan proses production.</p>
+          <span class="policy-note">(PERHATIAN: Pihak kami tidak akan memulakan proses production sehingga deposit 70% telah dijelaskan.)</span>
+        </div>
+
+        <div class="policy-section">
+          <h3>4. PROSES PRODUCTION</h3>
+          <p>Proses production akan mengambil masa selama 7–10 hari bekerja. Sekiranya tempahan ingin disiapkan kurang daripada 7 hari bekerja (urgent job), caj tambahan sebanyak RM5/pcs akan dikenakan.</p>
+        </div>
+
+        <div class="policy-section">
+          <h3>5. PROSES PENGHANTARAN</h3>
+          <p>Selesaikan baki bayaran selewat-lewatnya 14 hari dari tarikh tempahan siap diterima. Penghantaran menggunakan courier Pos Laju untuk seluruh Malaysia.</p>
+        </div>
+
+        <div class="policy-section">
+          <h3>6. PROSES RETURN / REFUND</h3>
+          <p>Sila pastikan baju yang diterima adalah mengikut butiran tempahan yang telah anda lakukan seperti kuantiti baju, saiz, ejaan nama/nombor dan lain-lain. Sekiranya berlaku kesilapan atau defect, anda perlu memaklumkan kepada teamsales kami selewat-lewatnya 7 hari selepas baju diterima.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Design Policy Modal -->
+  <div class="policy-modal" id="designPolicyModal">
+    <div class="policy-modal-content">
+      <button class="policy-close" data-close="designPolicyModal" aria-label="Close">&times;</button>
+      <div class="policy-header">
+        <h2>REGLES DESIGN POLICY</h2>
+        <span>Regles Custom Jersey • Design Policy 2027</span>
+      </div>
+      <div class="policy-body">
+        <div class="policy-section">
+          <h3>1. DEPOSIT RM50</h3>
+          <p>Anda perlu menjelaskan wang deposit sebanyak RM50 untuk pihak REGLES meneruskan proses design. Pihak REGLES akan menolak wang deposit RM50 daripada jumlah keseluruhan tempahan.</p>
+        </div>
+
+        <div class="policy-section">
+          <h3>2. PROSES DESIGN</h3>
+          <p>Anda perlu mengisi butiran design mengikut arahan daripada teamsales REGLES. Proses design akan mengambil masa selama 2–4 hari bekerja bergantung kepada order semasa.</p>
+        </div>
+
+        <div class="policy-section">
+          <h3>3. MOCKUP PREVIEW</h3>
+          <p>Pihak REGLES hanya akan menyediakan (1) mockup preview sahaja. Sekiranya anda inginkan (2) mockup preview, anda perlu menjelaskan tambahan wang deposit sebanyak RM50; pihak REGLES akan menolak wang deposit RM50 daripada jumlah keseluruhan tempahan. Anda perlu mengesahkan mockup preview (1) terlebih dahulu (sebarang penukaran selepas pengesahan tidak dibenarkan) sebelum kami meneruskan dengan mockup preview yang seterusnya. Mockup preview tersebut hanya boleh dilakukan perubahan sebanyak 2 kali sahaja.</p>
+        </div>
+
+        <div class="policy-section">
+          <h3>4. PERUBAHAN DESIGN</h3>
+          <p>Sebarang perubahan kecil pada design seperti penukaran logo, tukar font, tukar sponsor, tambah logo, etc., hanya dibenarkan sebanyak 5 kali sahaja. Selebihnya akan dikenakan charge tambahan sebanyak RM50 pada setiap perubahan kecil atau perubahan besar seperti menukar keseluruhan design.</p>
+        </div>
+
+        <div class="policy-section">
+          <h3>5. LOGO REGLES</h3>
+          <p>Logo REGLES di dada kanan dan tag REGLES di bawah kiri adalah fixed dan tidak boleh dibuang. Sekiranya anda ingin membuang logo tersebut, charge tambahan sebanyak RM150 akan dikenakan.</p>
+        </div>
+
+        <div class="policy-section">
+          <h3>6. PENYEDIAAN LOGO</h3>
+          <p>Anda digalakkan menyediakan logo di dalam format 'vector' untuk dapatkan hasil yang lebih jelas dan berkualiti tinggi. Sekiranya tidak mempunyai logo dalam format vector, anda sekurangnya perlu menyediakan logo dalam format 'png' atau 'jpg' yang beresolusi tinggi untuk mendapatkan hasil yang memuaskan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+  <!-- Floating WhatsApp Widget -->
+  <div class="wa-float-container" id="waWidget">
+    <div class="wa-popup" id="waPopup">
+      <div class="wa-popup-header">
+        <div>
+          <h4>Regles Custom Jersey</h4>
+          <span>Pilih Team Sales Kami:</span>
+        </div>
+        <button class="wa-popup-close" id="waCloseBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="wa-popup-list">
+        <!-- Team Sales 1: Syazwan -->
+        <a href="https://wa.me/60193426243?text=Salam%20Regles%20Syazwan,%20saya%20nak%20tanya%20tentang%20custom%20jersey." 
+        onclick="trackWhatsAppClick(event, 'Regles Syazwan', this.href)"
+        target="_blank" rel="noopener" class="wa-agent-btn">
+          <img src="ws wan.webp" alt="Regles Syazwan - 019 342 6243" />
+        </a>
+
+        <!-- Team Sales 2: Nasrul -->
+        <a href="https://wa.me/601161046136?text=Salam%20Regles%20Nasrul,%20saya%20nak%20tanya%20tentang%20custom%20jersey."
+        onclick="trackWhatsAppClick(event, 'Regles Nasrul', this.href)"
+        target="_blank" rel="noopener" class="wa-agent-btn">
+          <img src="ws loh.webp" alt="Regles Nasrul - 011 6104 6136" />
+        </a>
+
+        <!-- Team Sales 3: Akid -->
+        <a href="https://wa.me/601127357561?text=Salam%20Regles%20Akid,%20saya%20nak%20tanya%20tentang%20custom%20jersey." 
+        onclick="trackWhatsAppClick(event, 'Regles Akid', this.href)"
+        target="_blank" rel="noopener" class="wa-agent-btn">
+          <img src="ws akid.webp" alt="Regles Akid - 011 2735 7561" />
+        </a>
+      </div>
+    </div>
+
+    <button class="wa-float-btn" id="waFloatBtn" aria-label="Chat on WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </button>
+  </div>
+  <script>
+    // Package slider Back & Next buttons (loops back to start/end)
+    const packageSlider = document.getElementById('packageSlider');
+    const pkgPrev = document.getElementById('pkgPrev');
+    const pkgNext = document.getElementById('pkgNext');
+
+    function getSlideAmount() {
+      const firstCard = packageSlider.querySelector('.package-card');
+      if (!firstCard) return 260;
+      const gap = parseInt(getComputedStyle(packageSlider).gap) || 12;
+      return firstCard.offsetWidth + gap;
+    }
+
+    pkgNext.addEventListener('click', () => {
+      const maxScroll = packageSlider.scrollWidth - packageSlider.clientWidth;
+      // If at (or very close to) the end, loop back to the first package
+      if (packageSlider.scrollLeft >= maxScroll - 5) {
+        packageSlider.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        packageSlider.scrollBy({ left: getSlideAmount(), behavior: 'smooth' });
+      }
+    });
+
+    pkgPrev.addEventListener('click', () => {
+      const maxScroll = packageSlider.scrollWidth - packageSlider.clientWidth;
+      // If at the beginning, loop to the last package
+      if (packageSlider.scrollLeft <= 5) {
+        packageSlider.scrollTo({ left: maxScroll, behavior: 'smooth' });
+      } else {
+        packageSlider.scrollBy({ left: -getSlideAmount(), behavior: 'smooth' });
+      }
+    });
+    const menuToggle = document.getElementById('menuToggle');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    // Clone poster track for a seamless infinite loop
+    const posterTrack = document.getElementById('posterTrack');
+    posterTrack.parentElement.appendChild(posterTrack.cloneNode(true));
+
+    menuToggle.addEventListener('click', () => {
+      dropdownMenu.classList.toggle('active');
+    });
+    // Clone process track for a seamless infinite loop
+    const processTrack = document.getElementById('processTrack');
+    processTrack.parentElement.appendChild(processTrack.cloneNode(true));
+   const logoTrack = document.getElementById('logoTrack');
+    const logoClone = logoTrack.cloneNode(true);
+    logoTrack.parentElement.appendChild(logoClone);
+    // FAQ Accordion (click question image to open/close answer)
+    const faqQuestions = document.querySelectorAll('.faq-question');
+
+    faqQuestions.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('active');
+
+        // Close other open FAQs (optional — remove this loop if you want multiple open at once)
+        document.querySelectorAll('.faq-item').forEach((otherItem) => {
+          otherItem.classList.remove('active');
+          otherItem.querySelector('.faq-answer').style.maxHeight = null;
+        });
+
+        // Toggle the clicked FAQ
+        if (!isOpen) {
+          item.classList.add('active');
+          answer.style.maxHeight = answer.scrollHeight + 40 + 'px';
+        }
+      });
+    });
+    // Order Policy & Design Policy Pop-up Modals
+    const orderPolicyModal = document.getElementById('orderPolicyModal');
+    const designPolicyModal = document.getElementById('designPolicyModal');
+
+    // Open from footer links
+    document.getElementById('openOrderPolicy').addEventListener('click', () => {
+      orderPolicyModal.classList.add('active');
+    });
+    document.getElementById('openDesignPolicy').addEventListener('click', () => {
+      designPolicyModal.classList.add('active');
+    });
+
+    // Also open from navbar links (#order-policy & #design-policy)
+    document.querySelectorAll('a[href="#order-policy"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        orderPolicyModal.classList.add('active');
+        dropdownMenu.classList.remove('active');
+      });
+    });
+    document.querySelectorAll('a[href="#design-policy"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        designPolicyModal.classList.add('active');
+        dropdownMenu.classList.remove('active');
+      });
+    });
+
+    // Close when clicking the X button
+    document.querySelectorAll('.policy-close').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById(btn.getAttribute('data-close')).classList.remove('active');
+      });
+    });
+
+    // Close when clicking outside the popup box
+    window.addEventListener('click', (e) => {
+      if (e.target.classList.contains('policy-modal')) {
+        e.target.classList.remove('active');
+      }
+    });
+    // Close mobile dropdown menu when any link inside it is clicked
+    dropdownMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        dropdownMenu.classList.remove('active');
+      });
+    })
+    // Close dropdown menu when tapping outside the menu or hamburger button
+    document.addEventListener('click', (e) => {
+      if (!dropdownMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+        dropdownMenu.classList.remove('active');
+      }
+    });
+    // Floating WhatsApp Widget Toggle
+    const waWidget = document.getElementById('waWidget');
+    const waFloatBtn = document.getElementById('waFloatBtn');
+    const waPopup = document.getElementById('waPopup');
+    const waCloseBtn = document.getElementById('waCloseBtn');
+
+    waFloatBtn.addEventListener('click', () => {
+      waPopup.classList.toggle('active');
+    });
+
+    waCloseBtn.addEventListener('click', () => {
+      waPopup.classList.remove('active');
+    });
+
+    // Close popup when clicking outside the widget
+    document.addEventListener('click', (e) => {
+      if (!waWidget.contains(e.target)) {
+        waPopup.classList.remove('active');
+      }
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+  const mobileContactToggle = document.getElementById('mobileContactToggle');
+  const mobileSalesDropdown = document.getElementById('mobileSalesDropdown');
+
+  if (mobileContactToggle && mobileSalesDropdown) {
+    mobileContactToggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation(); // Keeps the main mobile menu open while toggling
+      mobileContactToggle.classList.toggle('open');
+      mobileSalesDropdown.classList.toggle('active');
+    });
+  }
+});
+const mobilePackageToggle = document.getElementById('mobilePackageToggle');
+const mobilePackageDropdown = document.getElementById('mobilePackageDropdown');
+
+if (mobilePackageToggle && mobilePackageDropdown) {
+  mobilePackageToggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation(); // Keeps the main mobile menu open while toggling
+    mobilePackageToggle.classList.toggle('open');
+    mobilePackageDropdown.classList.toggle('active');
+  });
+}
+const mobileCatalogueToggle = document.getElementById('mobileCatalogueToggle');
+const mobileCatalogueDropdown = document.getElementById('mobileCatalogueDropdown');
+
+if (mobileCatalogueToggle && mobileCatalogueDropdown) {
+  mobileCatalogueToggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation(); // Keeps the main mobile menu open while toggling
+    mobileCatalogueToggle.classList.toggle('open');
+    mobileCatalogueDropdown.classList.toggle('active');
+  });
+}
+  </script>
+
+</body>
+</html>

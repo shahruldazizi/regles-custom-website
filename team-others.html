@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Team-Others Catalogue - Regles Custom Jersey</title>
+  <style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #111;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* Sticky Black Header */
+  .navbar {
+    width: 100%;
+    background-color: #000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #222;
+  }
+
+  .logo img {
+    height: 32px;
+    display: block;
+  }
+
+  .desktop-nav {
+    display: none;
+    gap: 24px;
+  }
+
+  .desktop-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+
+  .desktop-nav a:hover {
+    color: #e60000;
+  }
+
+  .menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px;
+  }
+
+  .menu-btn span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: #fff;
+  }
+
+  /* Mobile Dropdown Menu */
+  .dropdown-menu {
+    display: none;
+    background-color: #fff;
+    padding: 12px 10px 16px;
+    position: fixed;
+    top: 56px;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    max-height: calc(100vh - 56px);
+    overflow-y: auto;
+  }
+
+  .dropdown-menu.active {
+    display: block;
+  }
+
+  .dropdown-menu a {
+    display: block;
+    background-color: #ffcccc;
+    color: #000;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 11px 16px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .dropdown-menu a:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Nested Contact Us & Package Sub-Dropdowns */
+  .mobile-contact-group {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .mobile-contact-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .mobile-contact-toggle {
+    width: 100% !important;
+    background-color: #ffcccc !important;
+    border: none !important;
+    border-radius: 6px !important;
+    color: #111 !important;
+    font-size: 14px !important;
+    font-family: inherit !important;
+    font-weight: 800 !important;
+    padding: 12px 16px !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 6px !important;
+    cursor: pointer !important;
+    text-align: left !important;
+  }
+
+  .mobile-contact-toggle .arrow {
+    display: inline-block;
+    transition: transform 0.25s ease;
+    font-size: 14px;
+  }
+
+  .mobile-contact-toggle.open .arrow {
+    transform: rotate(90deg);
+  }
+
+  .mobile-sales-dropdown {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    padding: 8px 16px 14px;
+    background-color: #0e0e0e;
+    border-radius: 0 0 6px 6px;
+  }
+
+  .mobile-sales-dropdown.active {
+    display: flex !important;
+  }
+
+  .dropdown-menu a.mobile-sales-card {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 1px solid #333 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    background: none !important;
+    text-decoration: none !important;
+  }
+
+  .dropdown-menu a.mobile-sales-card img {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  .dropdown-menu a.mobile-package-link {
+    background-color: #1a1a1a !important;
+    color: #fff !important;
+    border: 1px solid #333 !important;
+    margin-bottom: 0 !important;
+    font-size: 13px !important;
+    padding: 10px 14px !important;
+  }
+
+  .dropdown-menu a.mobile-package-link:hover {
+    border-color: #e60000 !important;
+    color: #e60000 !important;
+  }
+
+  /* Top Bar */
+  .top-bar {
+    background-color: #000000;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .back-btn {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .page-title {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .spacer {
+    width: 55px;
+  }
+
+  /* Sticky Category Header */
+  .catalogue-header {
+    text-align: center;
+    padding: 12px;
+    background-color: #ffffff;
+    position: sticky;
+    top: 56px;
+    z-index: 900;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .catalogue-header h1 {
+    font-size: 18px;
+    font-weight: 900;
+    color: #e60000;
+    text-transform: uppercase;
+  }
+
+  .catalogue-header p {
+    font-size: 12px;
+    color: #666;
+    margin-top: 2px;
+  }
+
+  /* Catalogue Grid */
+  .catalogue-section {
+    padding: 14px 12px 30px;
+  }
+
+  .catalogue-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .jersey-card {
+    background-color: #ffffff;
+    border: 1px solid #ececec;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s ease;
+  }
+
+  .jersey-card:active {
+    transform: scale(0.98);
+  }
+
+  .jersey-img-box {
+    position: relative;
+    background-color: #f3f3f3;
+    padding: 12px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .jersey-img-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    transition: opacity 0.2s ease;
+  }
+
+  .view-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 6px;
+    border-radius: 4px;
+  }
+
+  .jersey-info {
+    padding: 10px 6px 12px;
+    text-align: center;
+    background-color: #ffffff;
+  }
+
+  .jersey-info h3 {
+    font-size: 13px;
+    font-weight: 800;
+    color: #000000;
+  }
+
+  .jersey-info p {
+    margin-top: 3px;
+    font-size: 11px;
+    color: #555555;
+  }
+
+  /* Footer Section */
+  .site-footer {
+    background-color: #000;
+    padding: 36px 16px 40px;
+    text-align: center;
+    border-top: 1px solid #222;
+    margin-top: auto;
+  }
+
+  .footer-socials {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .social-icon {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #fff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s, transform 0.15s;
+  }
+
+  .social-icon:hover {
+    background-color: #fff;
+    color: #000;
+    transform: translateY(-2px);
+  }
+
+  .social-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+  }
+
+  .footer-copy {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.3px;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+  }
+
+  .footer-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover {
+    color: #e60000;
+  }
+
+  /* Policy Popup Modal (Black & Red Theme) */
+  .policy-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.88);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .policy-modal.active {
+    display: flex;
+  }
+
+  .policy-modal-content {
+    background: linear-gradient(180deg, #161616 0%, #0a0a0a 100%);
+    border: 1.5px solid #e60000;
+    border-radius: 14px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 0 0 24px;
+    position: relative;
+    text-align: left;
+    color: #fff;
+    box-shadow: 0 0 28px rgba(230, 0, 0, 0.25);
+  }
+
+  .policy-header {
+    background: linear-gradient(90deg, #e60000 0%, #660000 100%);
+    padding: 16px 46px 16px 20px;
+    border-radius: 12px 12px 0 0;
+    margin-bottom: 18px;
+  }
+
+  .policy-header h2 {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .policy-header span {
+    color: #ffcccc;
+    font-size: 12px;
+    font-weight: 600;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .policy-body {
+    padding: 0 22px;
+  }
+
+  .policy-section {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .policy-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .policy-section h3 {
+    color: #ff2a2a;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .policy-section p,
+  .policy-section li {
+    color: #e6e6e6;
+    font-size: 13.5px;
+    line-height: 1.6;
+    text-align: justify;
+    text-align-last: left;
+  }
+
+  .policy-section ol {
+    padding-left: 18px;
+    margin-top: 4px;
+  }
+
+  .policy-section li {
+    margin-bottom: 6px;
+  }
+
+  .policy-note {
+    color: #ffb3b3;
+    font-size: 12.5px;
+    font-style: italic;
+    margin-top: 6px;
+    display: block;
+  }
+
+  .policy-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .category-banner {
+    width: 100%;
+    overflow: hidden;
+    background-color: #000;
+  }
+
+  .category-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Floating WhatsApp Widget Container */
+  .wa-float-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1500;
+    font-family: Arial, sans-serif;
+  }
+
+  .wa-popup {
+    display: none;
+    width: 310px;
+    background-color: #141414;
+    border: 1.5px solid #25d366;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    margin-bottom: 12px;
+    animation: waFadeUp 0.2s ease;
+  }
+
+  .wa-popup.active {
+    display: block;
+  }
+
+  @keyframes waFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .wa-popup-header {
+    position: relative;
+    background-color: #075e54;
+    color: #fff;
+    padding: 12px 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .wa-popup-header h4 {
+    font-size: 14px;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .wa-popup-header span {
+    font-size: 11px;
+    color: #d9fdd3;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .wa-popup-close {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .wa-popup-list {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .wa-agent-btn {
+    display: block;
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform 0.15s ease, border-color 0.2s ease;
+  }
+
+  .wa-agent-btn:hover {
+    border-color: #25d366;
+    transform: scale(1.02);
+  }
+
+  .wa-agent-btn img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .wa-float-btn {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background-color: #25d366;
+    border: none;
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-left: auto;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .wa-float-btn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.6);
+  }
+
+  .wa-float-btn svg {
+    width: 32px;
+    height: 32px;
+    fill: #fff;
+  }
+
+  @media (min-width: 768px) {
+    .navbar {
+      padding: 12px 36px;
+    }
+
+    .logo img {
+      height: 34px;
+    }
+
+    .desktop-nav {
+      display: flex;
+    }
+
+    .menu-btn,
+    .dropdown-menu {
+      display: none !important;
+    }
+
+    .catalogue-header {
+      top: 58px;
+      padding: 14px 20px;
+    }
+
+    .catalogue-header p {
+      font-size: 13px;
+    }
+
+    .catalogue-section {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    .catalogue-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .jersey-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .jersey-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .jersey-img-box {
+      padding: 16px 12px;
+    }
+
+    .jersey-info {
+      padding: 12px 10px 14px;
+    }
+
+    .jersey-info h3 {
+      font-size: 14px;
+    }
+
+    .jersey-info p {
+      font-size: 12px;
+    }
+
+    .wa-float-container {
+      bottom: 20px;
+      right: 20px;
+    }
+
+    .wa-popup {
+      width: 290px;
+    }
+
+    .wa-float-btn {
+      width: 56px;
+      height: 56px;
+    }
+  }
+</style>
+</head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://xvwbaeyufbsplvipfxug.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_NjNMCjav0LR3GILUCVJyRg_oLOA4qI7';
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  async function trackWhatsAppClick(event, salesName, url) {
+    if (event) event.preventDefault();
+
+    try {
+      await supabaseClient.from('page_analytics').insert([
+        {
+          event_type: 'whatsapp_click',
+          target_sales: salesName
+        }
+      ]);
+    } catch (err) {
+      console.error('WhatsApp click error:', err);
+    }
+
+    if (url) {
+      window.open(url, '_blank', 'noopener');
+    }
+  }
+</script>
+<body>
+  
+   <!-- Header -->
+  <header class="navbar">
+    <a href="#home" class="logo">
+      <img src="logo regles.webp" alt="Regles Custom Jersey" />
+    </a>
+
+    <!-- Desktop Menu -->
+    <nav class="desktop-nav">
+      <a href="#home">HOME</a>
+      <a href="#package">PACKAGE</a>
+      <a href="#catalogue">DESIGN CATALOGUE</a>
+      <a href="#order-policy">ORDER POLICY</a>
+      <a href="#design-policy">DESIGN POLICY</a>
+      <a href="#contact">CONTACT</a>
+</div>
+    </nav>
+
+    <!-- Mobile Hamburger Button -->
+    <button class="menu-btn" id="menuToggle" aria-label="Toggle Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Mobile Dropdown Menu -->
+  <nav class="dropdown-menu" id="dropdownMenu">
+    <a href="index.html">HOME &gt;</a>
+    <a href="about us.html">ABOUT US &gt;</a>
+    <div class="mobile-contact-group">
+  <button type="button" class="mobile-contact-toggle" id="mobilePackageToggle">
+    PACKAGE <span class="arrow">&gt;</span>
+  </button>
+
+  <div class="mobile-sales-dropdown" id="mobilePackageDropdown">
+    <a href="package-fullset.html" class="mobile-package-link">PACKAGE FULLSET</a>
+    <a href="package-contingent.html" class="mobile-package-link">PACKAGE CONTINGENT</a>
+    <a href="package-event.html" class="mobile-package-link">PACKAGE EVENT</a>
+    <a href="package-running.html" class="mobile-package-link">PACKAGE RUNNING</a>
+    <a href="package-sekolah.html" class="mobile-package-link">PACKAGE SEKOLAH</a>
+  </div>
+</div>
+    <div class="mobile-contact-group">
+  <button type="button" class="mobile-contact-toggle" id="mobileCatalogueToggle">
+    DESIGN CATALOGUE <span class="arrow">&gt;</span>
+  </button>
+
+  <div class="mobile-sales-dropdown" id="mobileCatalogueDropdown">
+    <a href="sport.html" class="mobile-package-link">SPORT</a>
+    <a href="formal.html" class="mobile-package-link">FORMAL</a>
+    <a href="team.html" class="mobile-package-link">TEAM</a>
+    <a href="tracksuit.html" class="mobile-package-link">TRACKSUIT</a>
+    <a href="muslimah.html" class="mobile-package-link">MUSLIMAH</a>
+    <!-- Add or rename links below to match your exact HTML files -->
+  </div>
+</div>
+    <a href="#order-policy">ORDER POLICY &gt;</a>
+    <a href="#design-policy">DESIGN POLICY &gt;</a>
+
+    <div class="mobile-contact-group">
+      <button type="button" class="mobile-contact-toggle" id="mobileContactToggle">
+        CONTACT US <span class="arrow">&gt;</span>
+      </button>
+
+      <div class="mobile-sales-dropdown" id="mobileSalesDropdown">
+        <!-- Team Sales 1: Syazwan -->
+        <a href="https://wa.me/60193426243?text=Salam%20Regles%20Syazwan,%20saya%20nak%20tanya%20tentang%20custom%20jersey." 
+          onclick="trackWhatsAppClick(event, 'Regles Syazwan', this.href)" 
+          target="_blank" rel="noopener" class="mobile-sales-card">
+          <img src="ws wan.webp" alt="Regles Syazwan - 019 342 6243" />
+        </a>
+
+        <!-- Team Sales 2: Nasrul -->
+        <a href="https://wa.me/601161046136?text=Salam%20Regles%20Nasrul,%20saya%20nak%20tanya%20tentang%20custom%20jersey." 
+          onclick="trackWhatsAppClick(event, 'Regles Nasrul', this.href)" 
+          target="_blank" rel="noopener" class="mobile-sales-card">
+          <img src="ws loh.webp" alt="Regles Nasrul - 011 6104 6136" />
+        </a>
+
+        <!-- Team Sales 3: Akid -->
+        <a href="https://wa.me/601127357561?text=Salam%20Regles%20Akid,%20saya%20nak%20tanya%20tentang%20custom%20jersey." 
+          onclick="trackWhatsAppClick(event, 'Regles Akid', this.href)" 
+          target="_blank" rel="noopener" class="mobile-sales-card">
+          <img src="ws akid.webp" alt="Regles Akid - 011 2735 7561" />
+        </a>
+      </div>
+    </div> <!-- This closes .mobile-contact-group -->
+  </nav>
+
+ 
+  <div class="catalogue-header">
+    <p>Tap any shirt to view the back design</p>
+  </div>
+
+  <!-- 2-Column Jersey Grid -->
+  <section class="catalogue-section">
+    <div class="catalogue-grid">
+
+      <!-- Shirt 1 -->
+       <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="other.team-img/o1f.webp" data-front="other.team-img/o1f.webp" data-back="other.team-img/o1b.webp" data-view="front" alt="RGLS - 01260001" />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS - 01260001 </h3>
+          <p>Team &gt; Team Others</p>
+        </div>
+      </div>
+
+      <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="streetwear-img/s2f.webp" data-front="streetwear-img/s2f.webp" data-back="streetwear-img/s2b.webp" data-view="front" alt="RGLS - 0124110" />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS - 0124110 </h3>
+          <p>Team &gt; Team Others</p>
+        </div>
+      </div>
+
+      <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="streetwear-img/s3f.webp" data-front="streetwear-img/s3f.webp" data-back="streetwear-img/s3b.webp" data-view="front" alt="RGLS - 0224031" />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS - 0224031 </h3>
+          <p>Team &gt; Streetwear</p>
+        </div>
+      </div>
+
+      <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="streetwear-img/s4f.webp" data-front="streetwear-img/s4f.webp" data-back="streetwear-img/s4b.webp" data-view="front" alt="RGLS -  0224031 " />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS -  0224031 </h3>
+          <p>Team &gt; Team Others</p>
+        </div>
+      </div>
+
+      <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="streetwear-img/s5f.webp" data-front="streetwear-img/s5f.webp" data-back="streetwear-img/s5b.webp" data-view="front" alt="RGLS - 0224047" />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS - 0224047 </h3>
+          <p>Team &gt; Team Others</p>
+        </div>
+      </div>
+
+      <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="streetwear-img/s6f.webp" data-front="streetwear-img/s6f.webp" data-back="streetwear-img/s6b.webp" data-view="front" alt="RGLS - 0224081 " />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS - 0224081 </h3>
+          <p>Team &gt; Streetwear</p>
+        </div>
+      </div>
+
+      <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="streetwear-img/s7f.webp" data-front="streetwear-img/s7f.webp" data-back="streetwear-img/s7b.webp" data-view="front" alt="RGLS - 0224092" />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS - 0224092 </h3>
+          <p>Team &gt; Streetwear</p>
+        </div>
+      </div>
+
+      <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="streetwear-img/s8f.webp" data-front="streetwear-img/s8f.webp" data-back="streetwear-img/s8b.webp" data-view="front" alt="RGLS - 0323044" />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS - 0323044 </h3>
+          <p>Team &gt; Streetwear</p>
+        </div>
+      </div>
+
+      <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="streetwear-img/s9f.webp" data-front="streetwear-img/s9f.webp" data-back="streetwear-img/s9b.webp" data-view="front" alt="RGLS - 0324008" />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS - 0324008 </h3>
+          <p>Team &gt; Streetwear</p>
+        </div>
+      </div>
+
+      <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="streetwear-img/s10f.webp" data-front="streetwear-img/s10f.webp" data-back="streetwear-img/s10b.webp" data-view="front" alt="RGLS - 0324053" />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS - 0324053 </h3>
+          <p>Team &gt; Streetwear</p>
+        </div>
+      </div>
+
+      <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="streetwear-img/s11f.webp" data-front="streetwear-img/s11f.webp" data-back="streetwear-img/s11b.webp" data-view="front" alt="RGLS - 0325145" />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS - 0325145 </h3>
+          <p>Team &gt; Streetwear</p>
+        </div>
+      </div>
+
+      <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="streetwear-img/s12f.webp" data-front="streetwear-img/s12f.webp" data-back="streetwear-img/s12b.webp" data-view="front" alt="RGLS - 0424068" />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS -  0424068 </h3>
+          <p>Team &gt; Streetwear</p>
+        </div>
+      </div>
+
+      <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="streetwear-img/s13f.webp" data-front="streetwear-img/s13f.webp" data-back="streetwear-img/s13b.webp" data-view="front" alt="RGLS - 0723002" />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS - 0723002 </h3>
+          <p>Team &gt; Streetwear</p>
+        </div>
+      </div>
+
+      <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="streetwear-img/s14f.webp" data-front="streetwear-img/s14f.webp" data-back="streetwear-img/s14b.webp" data-view="front" alt="RGLS - 0824012" />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS - 0824012 </h3>
+          <p>Team &gt; Streetwear</p>
+        </div>
+      </div>
+
+      <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="streetwear-img/s15f.webp" data-front="streetwear-img/s15f.webp" data-back="streetwear-img/s15b.webp" data-view="front" alt="RGLS - 1023084" />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS - 1023084 </h3>
+          <p>Team &gt; Streetwear</p>
+        </div>
+      </div>
+
+      <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="streetwear-img/s16f.webp" data-front="streetwear-img/s16f.webp" data-back="streetwear-img/s16b.webp" data-view="front" alt="RGLS - 1122025" />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS - 1122025 </h3>
+          <p>Team &gt; Streetwear</p>
+        </div>
+      </div>
+
+      <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="other.team-img/o17f.webp" data-front="other.team-img/o17f.webp" data-back="other.team-img/o17b.webp" data-view="front" alt="RGLS - 1122034" />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS - 1122034 </h3>
+          <p>Team &gt; Streetwear</p>
+        </div>
+      </div>
+
+      <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="other.team-img/o18f.webp" data-front="other.team-img/o18f.webp" data-back="other.team-img/o18b.webp" data-view="front" alt="RGLS - 1223094" />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS - 1223094 </h3>
+          <p>Team &gt; Streetwear</p>
+        </div>
+      </div>
+
+
+      <div class="jersey-card" onclick="toggleJerseyView(this)">
+        <div class="jersey-img-box">
+          <img src="other.team-img/o19f.webp" data-front="other.team-img/o19f.webp" data-back="other.team-img/o19b.webp" data-view="front" alt="RGLS - 0626008" />
+          <span class="view-badge">FRONT</span>
+        </div>
+        <div class="jersey-info">
+          <h3>RGLS - 0626008 </h3>
+          <p>Team &gt; Streetwear</p>
+        </div>
+      </div>
+
+
+    </div>
+  </section>
+  <!-- Footer Section -->
+  <footer class="site-footer">
+    <div class="footer-socials">
+     <a href="https://www.facebook.com/profile.php?id=61591928039305" class="social-icon" aria-label="Facebook" rel="noopener">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+        </svg>
+      </a>
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/regles.sport" class="social-icon" aria-label="Instagram" rel="noopener">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+      </a>
+      <!-- TikTok -->
+      <a href="https://www.tiktok.com/@regles.official" class="social-icon" aria-label="TikTok" rel="noopener">
+        <svg viewBox="0 0 24 24">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+        </svg>
+      </a>
+    </div>
+
+    <p class="footer-copy">&copy; 2026 Regles Sdn. Bhd. [1545365-P]</p>
+
+    <div class="footer-links">
+      <a id="openOrderPolicy">Order Policy</a>
+      <span>|</span>
+      <a id="openDesignPolicy">Design Policy</a>
+    </div>
+  </footer>
+
+ <!-- Order Policy Modal -->
+  <div class="policy-modal" id="orderPolicyModal">
+    <div class="policy-modal-content">
+      <button class="policy-close" data-close="orderPolicyModal" aria-label="Close">&times;</button>
+      <div class="policy-header">
+        <h2>REGLES ORDER POLICY</h2>
+        <span>Regles Custom Jersey • Order Policy 2027</span>
+      </div>
+      <div class="policy-body">
+        <div class="policy-section">
+          <h3>1. DESIGN DETAILING</h3>
+          <p>Rujuk kepada poster Design Policy untuk proses ini.</p>
+        </div>
+
+        <div class="policy-section">
+          <h3>2. SUBMIT ORDER</h3>
+          <ol type="i">
+            <li>Setelah anda bersetuju dengan design yang telah designer REGLES siapkan, anda perlu menghantar butiran tempahan kepada teamsales REGLES seperti saiz dan bilangan baju. Anda perlu mengisi butiran mengikut cara yang teamsales kami jelaskan. Anda tidak dibenarkan melakukan sebarang penukaran selepas teamsales kami telah mengeluarkan notis detail order.</li>
+            <li>Harga keseluruhan tempahan adalah tidak termasuk dengan kos postage.</li>
+            <li>Tambahan tempahan selepas tempahan pertama siap akan dikira sebagai tempahan baru (duedate berbeza).</li>
+            <li>Deposit RM50 akan terbatal jika anda tidak meneruskan tempahan dalam masa 30 hari.</li>
+            <li>Tempahan tidak akan dihantar selagi baki bayaran tidak dijelaskan. Tempahan yang telah siap perlu diselesaikan baki bayaran selewat-lewatnya 14 hari. Tambahan caj sebanyak 50% dari jumlah baki akan dikenakan jika bayaran dilakukan selepas tempoh tersebut.</li>
+          </ol>
+        </div>
+
+        <div class="policy-section">
+          <h3>3. DEPOSIT 70%</h3>
+          <p>Anda perlu menjelaskan wang deposit sebanyak 70% daripada jumlah keseluruhan tempahan sebelum pihak REGLES teruskan proses production.</p>
+          <span class="policy-note">(PERHATIAN: Pihak kami tidak akan memulakan proses production sehingga deposit 70% telah dijelaskan.)</span>
+        </div>
+
+        <div class="policy-section">
+          <h3>4. PROSES PRODUCTION</h3>
+          <p>Proses production akan mengambil masa selama 7–10 hari bekerja. Sekiranya tempahan ingin disiapkan kurang daripada 7 hari bekerja (urgent job), caj tambahan sebanyak RM5/pcs akan dikenakan.</p>
+        </div>
+
+        <div class="policy-section">
+          <h3>5. PROSES PENGHANTARAN</h3>
+          <p>Selesaikan baki bayaran selewat-lewatnya 14 hari dari tarikh tempahan siap diterima. Penghantaran menggunakan courier Pos Laju untuk seluruh Malaysia.</p>
+        </div>
+
+        <div class="policy-section">
+          <h3>6. PROSES RETURN / REFUND</h3>
+          <p>Sila pastikan baju yang diterima adalah mengikut butiran tempahan yang telah anda lakukan seperti kuantiti baju, saiz, ejaan nama/nombor dan lain-lain. Sekiranya berlaku kesilapan atau defect, anda perlu memaklumkan kepada teamsales kami selewat-lewatnya 7 hari selepas baju diterima.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Design Policy Modal -->
+  <div class="policy-modal" id="designPolicyModal">
+    <div class="policy-modal-content">
+      <button class="policy-close" data-close="designPolicyModal" aria-label="Close">&times;</button>
+      <div class="policy-header">
+        <h2>REGLES DESIGN POLICY</h2>
+        <span>Regles Custom Jersey • Design Policy 2027</span>
+      </div>
+      <div class="policy-body">
+        <div class="policy-section">
+          <h3>1. DEPOSIT RM50</h3>
+          <p>Anda perlu menjelaskan wang deposit sebanyak RM50 untuk pihak REGLES meneruskan proses design. Pihak REGLES akan menolak wang deposit RM50 daripada jumlah keseluruhan tempahan.</p>
+        </div>
+
+        <div class="policy-section">
+          <h3>2. PROSES DESIGN</h3>
+          <p>Anda perlu mengisi butiran design mengikut arahan daripada teamsales REGLES. Proses design akan mengambil masa selama 2–4 hari bekerja bergantung kepada order semasa.</p>
+        </div>
+
+        <div class="policy-section">
+          <h3>3. MOCKUP PREVIEW</h3>
+          <p>Pihak REGLES hanya akan menyediakan (1) mockup preview sahaja. Sekiranya anda inginkan (2) mockup preview, anda perlu menjelaskan tambahan wang deposit sebanyak RM50; pihak REGLES akan menolak wang deposit RM50 daripada jumlah keseluruhan tempahan. Anda perlu mengesahkan mockup preview (1) terlebih dahulu (sebarang penukaran selepas pengesahan tidak dibenarkan) sebelum kami meneruskan dengan mockup preview yang seterusnya. Mockup preview tersebut hanya boleh dilakukan perubahan sebanyak 2 kali sahaja.</p>
+        </div>
+
+        <div class="policy-section">
+          <h3>4. PERUBAHAN DESIGN</h3>
+          <p>Sebarang perubahan kecil pada design seperti penukaran logo, tukar font, tukar sponsor, tambah logo, etc., hanya dibenarkan sebanyak 5 kali sahaja. Selebihnya akan dikenakan charge tambahan sebanyak RM50 pada setiap perubahan kecil atau perubahan besar seperti menukar keseluruhan design.</p>
+        </div>
+
+        <div class="policy-section">
+          <h3>5. LOGO REGLES</h3>
+          <p>Logo REGLES di dada kanan dan tag REGLES di bawah kiri adalah fixed dan tidak boleh dibuang. Sekiranya anda ingin membuang logo tersebut, charge tambahan sebanyak RM150 akan dikenakan.</p>
+        </div>
+
+        <div class="policy-section">
+          <h3>6. PENYEDIAAN LOGO</h3>
+          <p>Anda digalakkan menyediakan logo di dalam format 'vector' untuk dapatkan hasil yang lebih jelas dan berkualiti tinggi. Sekiranya tidak mempunyai logo dalam format vector, anda sekurangnya perlu menyediakan logo dalam format 'png' atau 'jpg' yang beresolusi tinggi untuk mendapatkan hasil yang memuaskan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Floating WhatsApp Widget -->
+  <div class="wa-float-container" id="waWidget">
+    <div class="wa-popup" id="waPopup">
+      <div class="wa-popup-header">
+        <div>
+          <h4>Regles Custom Jersey</h4>
+          <span>Pilih Team Sales Kami:</span>
+        </div>
+        <button class="wa-popup-close" id="waCloseBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="wa-popup-list">
+        <!-- Team Sales 1: Syazwan -->
+        <a href="https://wa.me/60193426243?text=Salam%20Regles%20Syazwan,%20saya%20nak%20tanya%20tentang%20custom%20jersey." onclick="trackWhatsAppClick(event, 'Regles Syazwan', this.href)" target="_blank" rel="noopener" class="wa-agent-btn">
+          <img src="ws wan.webp" alt="Regles Syazwan - 019 342 6243" />
+        </a>
+
+        <!-- Team Sales 2: Nasrul -->
+        <a href="https://wa.me/601161046136?text=Salam%20Regles%20Nasrul,%20saya%20nak%20tanya%20tentang%20custom%20jersey." onclick="trackWhatsAppClick(event, 'Regles Nasrul', this.href)" target="_blank" rel="noopener" class="wa-agent-btn">
+          <img src="ws loh.webp" alt="Regles Nasrul - 011 6104 6136" />
+        </a>
+
+        <!-- Team Sales 3: Akid -->
+        <a href="https://wa.me/601127357561?text=Salam%20Regles%20Akid,%20saya%20nak%20tanya%20tentang%20custom%20jersey." onclick="trackWhatsAppClick(event, 'Regles Akid', this.href)" target="_blank" rel="noopener" class="wa-agent-btn">
+          <img src="ws akid.webp" alt="Regles Akid - 011 2735 7561" />
+        </a>
+      </div>
+    </div>
+
+    <button class="wa-float-btn" id="waFloatBtn" aria-label="Chat on WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </button>
+  </div>
+
+ <script>
+  function toggleJerseyView(card) {
+    const img = card.querySelector('img');
+    const badge = card.querySelector('.view-badge');
+    const isFront = img.getAttribute('data-view') === 'front';
+
+    img.style.opacity = '0';
+
+    setTimeout(() => {
+      if (isFront) {
+        img.src = img.getAttribute('data-back');
+        img.setAttribute('data-view', 'back');
+        if (badge) badge.textContent = 'BACK';
+      } else {
+        img.src = img.getAttribute('data-front');
+        img.setAttribute('data-view', 'front');
+        if (badge) badge.textContent = 'FRONT';
+      }
+      img.style.opacity = '1';
+    }, 120);
+  }
+
+  const menuToggle = document.getElementById('menuToggle');
+  const dropdownMenu = document.getElementById('dropdownMenu');
+  const orderPolicyModal = document.getElementById('orderPolicyModal');
+  const designPolicyModal = document.getElementById('designPolicyModal');
+
+  if (menuToggle && dropdownMenu) {
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dropdownMenu.classList.toggle('active');
+    });
+
+    dropdownMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        dropdownMenu.classList.remove('active');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!dropdownMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+        dropdownMenu.classList.remove('active');
+      }
+    });
+  }
+
+  // Nested Mobile Sub-Dropdowns (Contact Us, Package, etc.)
+  document.querySelectorAll('.mobile-contact-toggle').forEach((toggle) => {
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      toggle.classList.toggle('open');
+      const subMenu = toggle.nextElementSibling;
+      if (subMenu && subMenu.classList.contains('mobile-sales-dropdown')) {
+        subMenu.classList.toggle('active');
+      }
+    });
+  });
+
+  // Order & Design Policy Modals
+  const openOrderPolicy = document.getElementById('openOrderPolicy');
+  if (openOrderPolicy && orderPolicyModal) {
+    openOrderPolicy.addEventListener('click', () => {
+      orderPolicyModal.classList.add('active');
+    });
+  }
+
+  const openDesignPolicy = document.getElementById('openDesignPolicy');
+  if (openDesignPolicy && designPolicyModal) {
+    openDesignPolicy.addEventListener('click', () => {
+      designPolicyModal.classList.add('active');
+    });
+  }
+
+  document.querySelectorAll('a[href="#order-policy"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (orderPolicyModal) {
+        e.preventDefault();
+        orderPolicyModal.classList.add('active');
+      }
+      if (dropdownMenu) dropdownMenu.classList.remove('active');
+    });
+  });
+
+  document.querySelectorAll('a[href="#design-policy"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (designPolicyModal) {
+        e.preventDefault();
+        designPolicyModal.classList.add('active');
+      }
+      if (dropdownMenu) dropdownMenu.classList.remove('active');
+    });
+  });
+
+  document.querySelectorAll('.policy-close').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.getAttribute('data-close'));
+      if (target) target.classList.remove('active');
+    });
+  });
+
+  window.addEventListener('click', (e) => {
+    if (e.target.classList.contains('policy-modal')) {
+      e.target.classList.remove('active');
+    }
+  });
+
+  // Floating WhatsApp Widget Toggle
+  const waWidget = document.getElementById('waWidget');
+  const waFloatBtn = document.getElementById('waFloatBtn');
+  const waPopup = document.getElementById('waPopup');
+  const waCloseBtn = document.getElementById('waCloseBtn');
+
+  if (waWidget && waFloatBtn && waPopup) {
+    waFloatBtn.addEventListener('click', () => {
+      waPopup.classList.toggle('active');
+    });
+
+    if (waCloseBtn) {
+      waCloseBtn.addEventListener('click', () => {
+        waPopup.classList.remove('active');
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!waWidget.contains(e.target)) {
+        waPopup.classList.remove('active');
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
