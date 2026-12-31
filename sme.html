@@ -103,8 +103,8 @@
 
   .dropdown-menu a {
     display: block;
-    background-color: #ffcccc;
-    color: #000;
+    background-color: #1a1a1a;
+    color: #fff;
     text-decoration: none;
     font-weight: 800;
     font-size: 14px;
@@ -130,10 +130,10 @@
 
   .mobile-contact-toggle {
     width: 100% !important;
-    background-color: #ffcccc !important;
+    background-color: #1a1a1a !important;
     border: none !important;
     border-radius: 6px !important;
-    color: #111 !important;
+    color: #fff !important;
     font-size: 14px !important;
     font-family: inherit !important;
     font-weight: 800 !important;
@@ -400,125 +400,67 @@
     color: #e60000;
   }
 
-  /* Policy Popup Modal (Black & Red Theme) */
   .policy-modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.88);
-    z-index: 2000;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.88);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
 
-  .policy-modal.active {
-    display: flex;
-  }
+.policy-modal.active {
+  display: flex;
+}
 
-  .policy-modal-content {
-    background: linear-gradient(180deg, #161616 0%, #0a0a0a 100%);
-    border: 1.5px solid #e60000;
-    border-radius: 14px;
-    max-width: 600px;
-    width: 100%;
-    max-height: 85vh;
-    overflow-y: auto;
-    padding: 0 0 24px;
-    position: relative;
-    text-align: left;
-    color: #fff;
-    box-shadow: 0 0 28px rgba(230, 0, 0, 0.25);
-  }
+.policy-modal-content.policy-modal-image {
+  background: transparent;
+  border: 1.5px solid #e60000;
+  border-radius: 12px;
+  max-width: 550px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 0;
+  position: relative;
+  box-shadow: 0 0 28px rgba(230, 0, 0, 0.35);
+}
 
-  .policy-header {
-    background: linear-gradient(90deg, #e60000 0%, #660000 100%);
-    padding: 16px 46px 16px 20px;
-    border-radius: 12px 12px 0 0;
-    margin-bottom: 18px;
-  }
+.policy-modal-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
 
-  .policy-header h2 {
-    color: #fff;
-    font-size: 20px;
-    font-weight: 900;
-    letter-spacing: 0.6px;
-    margin: 0;
-    text-transform: uppercase;
-  }
+.policy-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid #e60000;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
 
-  .policy-header span {
-    color: #ffcccc;
-    font-size: 12px;
-    font-weight: 600;
-    display: block;
-    margin-top: 2px;
-  }
-
-  .policy-body {
-    padding: 0 22px;
-  }
-
-  .policy-section {
-    margin-bottom: 16px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .policy-section:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
-  }
-
-  .policy-section h3 {
-    color: #ff2a2a;
-    font-size: 14px;
-    font-weight: 800;
-    margin-bottom: 6px;
-  }
-
-  .policy-section p,
-  .policy-section li {
-    color: #e6e6e6;
-    font-size: 13.5px;
-    line-height: 1.6;
-    text-align: justify;
-    text-align-last: left;
-  }
-
-  .policy-section ol {
-    padding-left: 18px;
-    margin-top: 4px;
-  }
-
-  .policy-section li {
-    margin-bottom: 6px;
-  }
-
-  .policy-note {
-    color: #ffb3b3;
-    font-size: 12.5px;
-    font-style: italic;
-    margin-top: 6px;
-    display: block;
-  }
-
-  .policy-close {
-    position: absolute;
-    top: 12px;
-    right: 16px;
-    background: none;
-    border: none;
-    color: #fff;
-    font-size: 28px;
-    line-height: 1;
-    cursor: pointer;
-  }
-
+.policy-close:hover {
+  background: #e60000;
+  color: #fff;
+}
   .category-banner {
     width: 100%;
     overflow: hidden;
@@ -766,13 +708,13 @@
   
    <!-- Header -->
   <header class="navbar">
-    <a href="#home" class="logo">
+    <a href="index.html" class="logo">
       <img src="logo regles.webp" alt="Regles Custom Jersey" />
     </a>
 
     <!-- Desktop Menu -->
     <nav class="desktop-nav">
-      <a href="#home">HOME</a>
+      <a href="index.html">HOME</a>
       <a href="#package">PACKAGE</a>
       <a href="#catalogue">DESIGN CATALOGUE</a>
       <a href="#order-policy">ORDER POLICY</a>
@@ -830,21 +772,21 @@
 
       <div class="mobile-sales-dropdown" id="mobileSalesDropdown">
         <!-- Team Sales 1: Syazwan -->
-        <a href="https://wa.me/60193426243?text=Salam%20Regles%20Syazwan,%20saya%20nak%20tanya%20tentang%20custom%20jersey." 
+        <a href="https://wa.me/60193426243?text=Salam/Hi%20Regles%20Syazwan.Boleh%20saya%20nak%20tanya%20berkenaan%20jersi%20sublimation?[OG]." 
           onclick="trackWhatsAppClick(event, 'Regles Syazwan', this.href)" 
           target="_blank" rel="noopener" class="mobile-sales-card">
           <img src="ws wan.webp" alt="Regles Syazwan - 019 342 6243" />
         </a>
 
         <!-- Team Sales 2: Nasrul -->
-        <a href="https://wa.me/601161046136?text=Salam%20Regles%20Nasrul,%20saya%20nak%20tanya%20tentang%20custom%20jersey." 
+        <a href="https://wa.me/601161046136?text=Salam/Hi%20Regles%20Nasrul.Boleh%20saya%20nak%20tanya%20berkenaan%20jersi%20sublimation?[OG]." 
           onclick="trackWhatsAppClick(event, 'Regles Nasrul', this.href)" 
           target="_blank" rel="noopener" class="mobile-sales-card">
           <img src="ws loh.webp" alt="Regles Nasrul - 011 6104 6136" />
         </a>
 
         <!-- Team Sales 3: Akid -->
-        <a href="https://wa.me/601127357561?text=Salam%20Regles%20Akid,%20saya%20nak%20tanya%20tentang%20custom%20jersey." 
+        <a href="https://wa.me/601127357561?text=Salam/Hi%20Regles%20Akid.Boleh%20saya%20nak%20tanya%20berkenaan%20jersi%20sublimation?[OG]." 
           onclick="trackWhatsAppClick(event, 'Regles Akid', this.href)" 
           target="_blank" rel="noopener" class="mobile-sales-card">
           <img src="ws akid.webp" alt="Regles Akid - 011 2735 7561" />
@@ -1692,95 +1634,20 @@
   </footer>
 
  <!-- Order Policy Modal -->
-  <div class="policy-modal" id="orderPolicyModal">
-    <div class="policy-modal-content">
-      <button class="policy-close" data-close="orderPolicyModal" aria-label="Close">&times;</button>
-      <div class="policy-header">
-        <h2>REGLES ORDER POLICY</h2>
-        <span>Regles Custom Jersey • Order Policy 2027</span>
-      </div>
-      <div class="policy-body">
-        <div class="policy-section">
-          <h3>1. DESIGN DETAILING</h3>
-          <p>Rujuk kepada poster Design Policy untuk proses ini.</p>
-        </div>
-
-        <div class="policy-section">
-          <h3>2. SUBMIT ORDER</h3>
-          <ol type="i">
-            <li>Setelah anda bersetuju dengan design yang telah designer REGLES siapkan, anda perlu menghantar butiran tempahan kepada teamsales REGLES seperti saiz dan bilangan baju. Anda perlu mengisi butiran mengikut cara yang teamsales kami jelaskan. Anda tidak dibenarkan melakukan sebarang penukaran selepas teamsales kami telah mengeluarkan notis detail order.</li>
-            <li>Harga keseluruhan tempahan adalah tidak termasuk dengan kos postage.</li>
-            <li>Tambahan tempahan selepas tempahan pertama siap akan dikira sebagai tempahan baru (duedate berbeza).</li>
-            <li>Deposit RM50 akan terbatal jika anda tidak meneruskan tempahan dalam masa 30 hari.</li>
-            <li>Tempahan tidak akan dihantar selagi baki bayaran tidak dijelaskan. Tempahan yang telah siap perlu diselesaikan baki bayaran selewat-lewatnya 14 hari. Tambahan caj sebanyak 50% dari jumlah baki akan dikenakan jika bayaran dilakukan selepas tempoh tersebut.</li>
-          </ol>
-        </div>
-
-        <div class="policy-section">
-          <h3>3. DEPOSIT 70%</h3>
-          <p>Anda perlu menjelaskan wang deposit sebanyak 70% daripada jumlah keseluruhan tempahan sebelum pihak REGLES teruskan proses production.</p>
-          <span class="policy-note">(PERHATIAN: Pihak kami tidak akan memulakan proses production sehingga deposit 70% telah dijelaskan.)</span>
-        </div>
-
-        <div class="policy-section">
-          <h3>4. PROSES PRODUCTION</h3>
-          <p>Proses production akan mengambil masa selama 7–10 hari bekerja. Sekiranya tempahan ingin disiapkan kurang daripada 7 hari bekerja (urgent job), caj tambahan sebanyak RM5/pcs akan dikenakan.</p>
-        </div>
-
-        <div class="policy-section">
-          <h3>5. PROSES PENGHANTARAN</h3>
-          <p>Selesaikan baki bayaran selewat-lewatnya 14 hari dari tarikh tempahan siap diterima. Penghantaran menggunakan courier Pos Laju untuk seluruh Malaysia.</p>
-        </div>
-
-        <div class="policy-section">
-          <h3>6. PROSES RETURN / REFUND</h3>
-          <p>Sila pastikan baju yang diterima adalah mengikut butiran tempahan yang telah anda lakukan seperti kuantiti baju, saiz, ejaan nama/nombor dan lain-lain. Sekiranya berlaku kesilapan atau defect, anda perlu memaklumkan kepada teamsales kami selewat-lewatnya 7 hari selepas baju diterima.</p>
-        </div>
-      </div>
-    </div>
+<div class="policy-modal" id="orderPolicyModal">
+  <div class="policy-modal-content policy-modal-image">
+    <button class="policy-close" data-close="orderPolicyModal" aria-label="Close">&times;</button>
+    <img src="order policy.webp" alt="Regles Order Policy">
   </div>
+</div>
 
-  <!-- Design Policy Modal -->
-  <div class="policy-modal" id="designPolicyModal">
-    <div class="policy-modal-content">
-      <button class="policy-close" data-close="designPolicyModal" aria-label="Close">&times;</button>
-      <div class="policy-header">
-        <h2>REGLES DESIGN POLICY</h2>
-        <span>Regles Custom Jersey • Design Policy 2027</span>
-      </div>
-      <div class="policy-body">
-        <div class="policy-section">
-          <h3>1. DEPOSIT RM50</h3>
-          <p>Anda perlu menjelaskan wang deposit sebanyak RM50 untuk pihak REGLES meneruskan proses design. Pihak REGLES akan menolak wang deposit RM50 daripada jumlah keseluruhan tempahan.</p>
-        </div>
-
-        <div class="policy-section">
-          <h3>2. PROSES DESIGN</h3>
-          <p>Anda perlu mengisi butiran design mengikut arahan daripada teamsales REGLES. Proses design akan mengambil masa selama 2–4 hari bekerja bergantung kepada order semasa.</p>
-        </div>
-
-        <div class="policy-section">
-          <h3>3. MOCKUP PREVIEW</h3>
-          <p>Pihak REGLES hanya akan menyediakan (1) mockup preview sahaja. Sekiranya anda inginkan (2) mockup preview, anda perlu menjelaskan tambahan wang deposit sebanyak RM50; pihak REGLES akan menolak wang deposit RM50 daripada jumlah keseluruhan tempahan. Anda perlu mengesahkan mockup preview (1) terlebih dahulu (sebarang penukaran selepas pengesahan tidak dibenarkan) sebelum kami meneruskan dengan mockup preview yang seterusnya. Mockup preview tersebut hanya boleh dilakukan perubahan sebanyak 2 kali sahaja.</p>
-        </div>
-
-        <div class="policy-section">
-          <h3>4. PERUBAHAN DESIGN</h3>
-          <p>Sebarang perubahan kecil pada design seperti penukaran logo, tukar font, tukar sponsor, tambah logo, etc., hanya dibenarkan sebanyak 5 kali sahaja. Selebihnya akan dikenakan charge tambahan sebanyak RM50 pada setiap perubahan kecil atau perubahan besar seperti menukar keseluruhan design.</p>
-        </div>
-
-        <div class="policy-section">
-          <h3>5. LOGO REGLES</h3>
-          <p>Logo REGLES di dada kanan dan tag REGLES di bawah kiri adalah fixed dan tidak boleh dibuang. Sekiranya anda ingin membuang logo tersebut, charge tambahan sebanyak RM150 akan dikenakan.</p>
-        </div>
-
-        <div class="policy-section">
-          <h3>6. PENYEDIAAN LOGO</h3>
-          <p>Anda digalakkan menyediakan logo di dalam format 'vector' untuk dapatkan hasil yang lebih jelas dan berkualiti tinggi. Sekiranya tidak mempunyai logo dalam format vector, anda sekurangnya perlu menyediakan logo dalam format 'png' atau 'jpg' yang beresolusi tinggi untuk mendapatkan hasil yang memuaskan.</p>
-        </div>
-      </div>
-    </div>
+<!-- Design Policy Modal -->
+<div class="policy-modal" id="designPolicyModal">
+  <div class="policy-modal-content policy-modal-image">
+    <button class="policy-close" data-close="designPolicyModal" aria-label="Close">&times;</button>
+    <img src="design policy.webp" alt="Regles Design Policy">
   </div>
+</div>
   <!-- Floating WhatsApp Widget -->
   <div class="wa-float-container" id="waWidget">
     <div class="wa-popup" id="waPopup">
@@ -1794,17 +1661,17 @@
 
       <div class="wa-popup-list">
         <!-- Team Sales 1: Syazwan -->
-        <a href="https://wa.me/60193426243?text=Salam%20Regles%20Syazwan,%20saya%20nak%20tanya%20tentang%20custom%20jersey." onclick="trackWhatsAppClick(event, 'Regles Syazwan', this.href)"target="_blank" rel="noopener" class="wa-agent-btn">
+        <a href="https://wa.me/60193426243?text=Salam/Hi%20Regles%20Syazwan.Boleh%20saya%20nak%20tanya%20berkenaan%20jersi%20sublimation?[OG]." onclick="trackWhatsAppClick(event, 'Regles Syazwan', this.href)"target="_blank" rel="noopener" class="wa-agent-btn">
           <img src="ws wan.webp" alt="Regles Syazwan - 019 342 6243" />
         </a>
 
         <!-- Team Sales 2: Nasrul -->
-        <a href="https://wa.me/601161046136?text=Salam%20Regles%20Nasrul,%20saya%20nak%20tanya%20tentang%20custom%20jersey." onclick="trackWhatsAppClick(event, 'Regles Nasrul', this.href)"target="_blank" rel="noopener" class="wa-agent-btn">
+        <a href="https://wa.me/601161046136?text=Salam/Hi%20Regles%20Nasrul.Boleh%20saya%20nak%20tanya%20berkenaan%20jersi%20sublimation?[OG]." onclick="trackWhatsAppClick(event, 'Regles Nasrul', this.href)"target="_blank" rel="noopener" class="wa-agent-btn">
           <img src="ws loh.webp" alt="Regles Nasrul - 011 6104 6136" />
         </a>
 
         <!-- Team Sales 3: Akid -->
-        <a href="https://wa.me/601127357561?text=Salam%20Regles%20Akid,%20saya%20nak%20tanya%20tentang%20custom%20jersey." onclick="trackWhatsAppClick(event, 'Regles Akid', this.href)"target="_blank" rel="noopener" class="wa-agent-btn">
+        <a href="https://wa.me/601127357561?text=Salam/Hi%20Regles%20Akid.Boleh%20saya%20nak%20tanya%20berkenaan%20jersi%20sublimation?[OG]." onclick="trackWhatsAppClick(event, 'Regles Akid', this.href)"target="_blank" rel="noopener" class="wa-agent-btn">
           <img src="ws akid.webp" alt="Regles Akid - 011 2735 7561" />
         </a>
       </div>

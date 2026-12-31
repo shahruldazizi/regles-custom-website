@@ -103,8 +103,8 @@
 
   .dropdown-menu a {
     display: block;
-    background-color: #ffcccc;
-    color: #000;
+    background-color: #1a1a1a;
+    color: #fff;
     text-decoration: none;
     font-weight: 800;
     font-size: 14px;
@@ -130,10 +130,10 @@
 
   .mobile-contact-toggle {
     width: 100% !important;
-    background-color: #ffcccc !important;
+    background-color: #1a1a1a !important;
     border: none !important;
     border-radius: 6px !important;
-    color: #111 !important;
+    color: #fff !important;
     font-size: 14px !important;
     font-family: inherit !important;
     font-weight: 800 !important;
@@ -432,125 +432,67 @@
     color: #e60000;
   }
 
-  /* Policy Popup Modal (Black & Red Theme) */
-  .policy-modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.88);
-    z-index: 2000;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
+ .policy-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.88);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
 
-  .policy-modal.active {
-    display: flex;
-  }
+.policy-modal.active {
+  display: flex;
+}
 
-  .policy-modal-content {
-    background: linear-gradient(180deg, #161616 0%, #0a0a0a 100%);
-    border: 1.5px solid #e60000;
-    border-radius: 14px;
-    max-width: 600px;
-    width: 100%;
-    max-height: 85vh;
-    overflow-y: auto;
-    padding: 0 0 24px;
-    position: relative;
-    text-align: left;
-    color: #fff;
-    box-shadow: 0 0 28px rgba(230, 0, 0, 0.25);
-  }
+.policy-modal-content.policy-modal-image {
+  background: transparent;
+  border: 1.5px solid #e60000;
+  border-radius: 12px;
+  max-width: 550px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 0;
+  position: relative;
+  box-shadow: 0 0 28px rgba(230, 0, 0, 0.35);
+}
 
-  .policy-header {
-    background: linear-gradient(90deg, #e60000 0%, #660000 100%);
-    padding: 16px 46px 16px 20px;
-    border-radius: 12px 12px 0 0;
-    margin-bottom: 18px;
-  }
+.policy-modal-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
 
-  .policy-header h2 {
-    color: #fff;
-    font-size: 20px;
-    font-weight: 900;
-    letter-spacing: 0.6px;
-    margin: 0;
-    text-transform: uppercase;
-  }
+.policy-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid #e60000;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
 
-  .policy-header span {
-    color: #ffcccc;
-    font-size: 12px;
-    font-weight: 600;
-    display: block;
-    margin-top: 2px;
-  }
-
-  .policy-body {
-    padding: 0 22px;
-  }
-
-  .policy-section {
-    margin-bottom: 16px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .policy-section:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
-  }
-
-  .policy-section h3 {
-    color: #ff2a2a;
-    font-size: 14px;
-    font-weight: 800;
-    margin-bottom: 6px;
-  }
-
-  .policy-section p,
-  .policy-section li {
-    color: #e6e6e6;
-    font-size: 13.5px;
-    line-height: 1.6;
-    text-align: justify;
-    text-align-last: left;
-  }
-
-  .policy-section ol {
-    padding-left: 18px;
-    margin-top: 4px;
-  }
-
-  .policy-section li {
-    margin-bottom: 6px;
-  }
-
-  .policy-note {
-    color: #ffb3b3;
-    font-size: 12.5px;
-    font-style: italic;
-    margin-top: 6px;
-    display: block;
-  }
-
-  .policy-close {
-    position: absolute;
-    top: 12px;
-    right: 16px;
-    background: none;
-    border: none;
-    color: #fff;
-    font-size: 28px;
-    line-height: 1;
-    cursor: pointer;
-  }
-
+.policy-close:hover {
+  background: #e60000;
+  color: #fff;
+}
   .category-banner {
     width: 100%;
     overflow: hidden;
@@ -798,13 +740,13 @@
   
    <!-- Header -->
   <header class="navbar">
-    <a href="#home" class="logo">
+    <a href="index.html" class="logo">
       <img src="logo regles.webp" alt="Regles Custom Jersey" />
     </a>
 
     <!-- Desktop Menu -->
     <nav class="desktop-nav">
-      <a href="#home">HOME</a>
+      <a href="index.html">HOME</a>
       <a href="#package">PACKAGE</a>
       <a href="#catalogue">DESIGN CATALOGUE</a>
       <a href="#order-policy">ORDER POLICY</a>
@@ -862,21 +804,21 @@
 
       <div class="mobile-sales-dropdown" id="mobileSalesDropdown">
         <!-- Team Sales 1: Syazwan -->
-        <a href="https://wa.me/60193426243?text=Salam%20Regles%20Syazwan,%20saya%20nak%20tanya%20tentang%20custom%20jersey." 
+        <a href="https://wa.me/60193426243?text=Salam/Hi%20Regles%20Syazwan.Boleh%20saya%20nak%20tanya%20berkenaan%20jersi%20sublimation?[OG]." 
           onclick="trackWhatsAppClick(event, 'Regles Syazwan', this.href)" 
           target="_blank" rel="noopener" class="mobile-sales-card">
           <img src="ws wan.webp" alt="Regles Syazwan - 019 342 6243" />
         </a>
 
         <!-- Team Sales 2: Nasrul -->
-        <a href="https://wa.me/601161046136?text=Salam%20Regles%20Nasrul,%20saya%20nak%20tanya%20tentang%20custom%20jersey." 
+        <a href="https://wa.me/601161046136?text=Salam/Hi%20Regles%20Nasrul.Boleh%20saya%20nak%20tanya%20berkenaan%20jersi%20sublimation?[OG]." 
           onclick="trackWhatsAppClick(event, 'Regles Nasrul', this.href)" 
           target="_blank" rel="noopener" class="mobile-sales-card">
           <img src="ws loh.webp" alt="Regles Nasrul - 011 6104 6136" />
         </a>
 
         <!-- Team Sales 3: Akid -->
-        <a href="https://wa.me/601127357561?text=Salam%20Regles%20Akid,%20saya%20nak%20tanya%20tentang%20custom%20jersey." 
+        <a href="https://wa.me/601127357561?text=Salam/Hi%20Regles%20Akid.Boleh%20saya%20nak%20tanya%20berkenaan%20jersi%20sublimation?[OG]." 
           onclick="trackWhatsAppClick(event, 'Regles Akid', this.href)" 
           target="_blank" rel="noopener" class="mobile-sales-card">
           <img src="ws akid.webp" alt="Regles Akid - 011 2735 7561" />
@@ -897,534 +839,214 @@
       <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o1f.webp" data-front="other.team-img/o1f.webp" data-back="other.team-img/o1b.webp" data-view="front" alt="RGLS - 01260001" />
+          <img src="streetwear-img/s1f.webp" data-front="streetwear-img/s1f.webp" data-back="streetwear-img/s1b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
           <h3>RGLS - 01260001 </h3>
-          <p>Team &gt; Team Others</p>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
-
-      <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o2f.webp" data-front="other.team-img/o2f.webp" data-back="other.team-img/o2b.webp" data-view="front" alt="RGLS - 0124036" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0124036  </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-      <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o3f.webp" data-front="other.team-img/o3f.webp" data-back="other.team-img/o3b.webp" data-view="front" alt="RGLS - 0124045" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0124045  </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-      <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o4f.webp" data-front="other.team-img/o4f.webp" data-back="other.team-img/o4b.webp" data-view="front" alt="RGLS -  0124111 " />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS -  0124111 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-      <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o5f.webp" data-front="other.team-img/o5f.webp" data-back="other.team-img/o5b.webp" data-view="front" alt="RGLS - 0125244" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0125244 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-      <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o6f.webp" data-front="other.team-img/o6f.webp" data-back="other.team-img/o6b.webp" data-view="front" alt="RGLS - 0224079 " />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0224079 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-      <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o7f.webp" data-front="other.team-img/o7f.webp" data-back="other.team-img/o7b.webp" data-view="front" alt="RGLS - 0323021 " />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0323021  </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-      <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o8f.webp" data-front="other.team-img/o8f.webp" data-back="other.team-img/o8b.webp" data-view="front" alt="RGLS - 0324006" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0324006 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-      <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o9f.webp" data-front="other.team-img/o9f.webp" data-back="other.team-img/o9b.webp" data-view="front" alt="RGLS - 0324012" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0324012 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-      <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o10f.webp" data-front="other.team-img/o10f.webp" data-back="other.team-img/o10b.webp" data-view="front" alt="RGLS - 0423008" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0423008 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-      <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o11f.webp" data-front="other.team-img/o11f.webp" data-back="other.team-img/o11b.webp" data-view="front" alt="RGLS - 0424014" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0424014 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-      <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o12f.webp" data-front="other.team-img/o12f.webp" data-back="other.team-img/o12b.webp" data-view="front" alt="RGLS - 0524120" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS -  0524120 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-      <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o13f.webp" data-front="other.team-img/o13f.webp" data-back="other.team-img/o13b.webp" data-view="front" alt="RGLS - 0525025" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0525025 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-      <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o14f.webp" data-front="other.team-img/o14f.webp" data-back="other.team-img/o14b.webp" data-view="front" alt="RGLS - 0623047" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0623047 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-      <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o15f.webp" data-front="other.team-img/o15f.webp" data-back="other.team-img/o15b.webp" data-view="front" alt="RGLS - 0625272" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0625272 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-      <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o16f.webp" data-front="other.team-img/o16f.webp" data-back="other.team-img/o16b.webp" data-view="front" alt="RGLS - 0724152" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0724152 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-      <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o17f.webp" data-front="other.team-img/o17f.webp" data-back="other.team-img/o17b.webp" data-view="front" alt="RGLS - 0724175" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0724175 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-      <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o18f.webp" data-front="other.team-img/o18f.webp" data-back="other.team-img/o18b.webp" data-view="front" alt="RGLS - 0725183" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0725183 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-
-      <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o19f.webp" data-front="other.team-img/o19f.webp" data-back="other.team-img/o19b.webp" data-view="front" alt="RGLS - 0825031" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0825031 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
+      <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o20f.webp" data-front="other.team-img/o20f.webp" data-back="other.team-img/o20b.webp" data-view="front" alt="RGLS - 0825238" />
+          <img src="streetwear-img/s2f.webp" data-front="streetwear-img/s2f.webp" data-back="streetwear-img/s2b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
-          <h3>RGLS - 0825238 </h3>
-          <p>Team &gt; Team Others</p>
+          <h3>RGLS - 0124110  </h3>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
-
-
+      <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o21f.webp" data-front="other.team-img/o21f.webp" data-back="other.team-img/o21b.webp" data-view="front" alt="RGLS - 1023044" />
+          <img src="streetwear-img/s3f.webp" data-front="streetwear-img/s3f.webp" data-back="streetwear-img/s3b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
-          <h3>RGLS - 1023044 </h3>
-          <p>Team &gt; Team Others</p>
+          <h3>RGLS - 0224031  </h3>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
-
-
+      <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o22f.webp" data-front="other.team-img/o22f.webp" data-back="other.team-img/o22b.webp" data-view="front" alt="RGLS - 1023045" />
+          <img src="streetwear-img/s4f.webp" data-front="streetwear-img/s4f.webp" data-back="streetwear-img/s4b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
-          <h3>RGLS - 1023045 </h3>
-          <p>Team &gt; Team Others</p>
+          <h3>RGLS - 0224031  </h3>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
-
-
+      <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o23f.webp" data-front="other.team-img/o23f.webp" data-back="other.team-img/o23b.webp" data-view="front" alt="RGLS -  0324055" />
+          <img src="streetwear-img/s5f.webp" data-front="streetwear-img/s5f.webp" data-back="streetwear-img/s5b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
-          <h3>RGLS -  0324055 </h3>
-          <p>Team &gt; Team Others</p>
+          <h3>RGLS - 0224047  </h3>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
-
-
+      <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o24f.webp" data-front="other.team-img/o24f.webp" data-back="other.team-img/o24b.webp" data-view="front" alt="RGLS - 0925079" />
+          <img src="streetwear-img/s6f.webp" data-front="streetwear-img/s6f.webp" data-back="streetwear-img/s6b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
-          <h3>RGLS - 0925079 </h3>
-          <p>Team &gt; Team Others</p>
+          <h3>RGLS - 0224081  </h3>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
-
-
+      <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o25f.webp" data-front="other.team-img/o25f.webp" data-back="other.team-img/o25b.webp" data-view="front" alt="RGLS - 1122009" />
+          <img src="streetwear-img/s7f.webp" data-front="streetwear-img/s7f.webp" data-back="streetwear-img/s7b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
-          <h3>RGLS - 1122009  </h3>
-          <p>Team &gt; Team Others</p>
+          <h3>RGLS - 0224092  </h3>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
-
-
+      <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o26f.webp" data-front="other.team-img/o26f.webp" data-back="other.team-img/o26b.webp" data-view="front" alt="RGLS - 1123018" />
+          <img src="streetwear-img/s8f.webp" data-front="streetwear-img/s8f.webp" data-back="streetwear-img/s8b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
-          <h3>RGLS - 1123018 </h3>
-          <p>Team &gt; Team Others</p>
+          <h3>RGLS - 0323044  </h3>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
-
-
+      <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o27f.webp" data-front="other.team-img/o27f.webp" data-back="other.team-img/o27b.webp" data-view="front" alt="RGLS - 1123042" />
+          <img src="streetwear-img/s9f.webp" data-front="streetwear-img/s9f.webp" data-back="streetwear-img/s9b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
-          <h3>RGLS - 1123042 </h3>
-          <p>Team &gt; Team Others</p>
+          <h3>RGLS - 0324008  </h3>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
-
-
+      <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o28f.webp" data-front="other.team-img/o28f.webp" data-back="other.team-img/o28b.webp" data-view="front" alt="RGLS - 1222001" />
+          <img src="streetwear-img/s10f.webp" data-front="streetwear-img/s10f.webp" data-back="streetwear-img/s10b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
-          <h3>RGLS - 1222001  </h3>
-          <p>Team &gt; Team Others</p>
+          <h3>RGLS - 0324053  </h3>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
-
-
+      <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o29f.webp" data-front="other.team-img/o29f.webp" data-back="other.team-img/o29b.webp" data-view="front" alt="RGLS - 1224128" />
+          <img src="streetwear-img/s11f.webp" data-front="streetwear-img/s11f.webp" data-back="streetwear-img/s11b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
-          <h3>RGLS - 1224128 </h3>
-          <p>Team &gt; Team Others</p>
+          <h3>RGLS - 0325145  </h3>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
-
-
+      <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o30f.webp" data-front="other.team-img/o30f.webp" data-back="other.team-img/o30b.webp" data-view="front" alt="RGLS - 10230145" />
+          <img src="streetwear-img/s12f.webp" data-front="streetwear-img/s12f.webp" data-back="streetwear-img/s12b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
-          <h3>RGLS - 10230145  </h3>
-          <p>Team &gt; Team Others</p>
+          <h3>RGLS - 0424068  </h3>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
-
-
+      <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o31f.webp" data-front="other.team-img/o31f.webp" data-back="other.team-img/o31b.webp" data-view="front" alt="RGLS - 0126236" />
+          <img src="streetwear-img/s13f.webp" data-front="streetwear-img/s13f.webp" data-back="streetwear-img/s13b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
-          <h3>RGLS - 0126236 </h3>
-          <p>Team &gt; Team Others</p>
+          <h3>RGLS - 0723002  </h3>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
-
-
+      <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o32f.webp" data-front="other.team-img/o32f.webp" data-back="other.team-img/o32b.webp" data-view="front" alt="RGLS - 0426062 " />
+          <img src="streetwear-img/s14f.webp" data-front="streetwear-img/s14f.webp" data-back="streetwear-img/s14b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
-          <h3>RGLS - 0426062  </h3>
-          <p>Team &gt; Team Others</p>
+          <h3>RGLS - 0824012  </h3>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
-
-
+      <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o33f.webp" data-front="other.team-img/o33f.webp" data-back="other.team-img/o33b.webp" data-view="front" alt="RGLS - 0526056" />
+          <img src="streetwear-img/s15f.webp" data-front="streetwear-img/s15f.webp" data-back="streetwear-img/s15b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
-          <h3>RGLS - 0526056 </h3>
-          <p>Team &gt; Team Others</p>
+          <h3>RGLS - 1023084  </h3>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
-
+      <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o34f.webp" data-front="other.team-img/o34f.webp" data-back="other.team-img/o34b.webp" data-view="front" alt="RGLS - 0526224" />
+          <img src="streetwear-img/s16f.webp" data-front="streetwear-img/s16f.webp" data-back="streetwear-img/s16b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
-          <h3>RGLS - 0526224 </h3>
-          <p>Team &gt; Team Others</p>
+          <h3>RGLS - 1122025 </h3>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
-
+      <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o35f.webp" data-front="other.team-img/o35f.webp" data-back="other.team-img/o35b.webp" data-view="front" alt="RGLS - 0626175 " />
+          <img src="streetwear-img/s17f.webp" data-front="streetwear-img/s17f.webp" data-back="streetwear-img/s17b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
-          <h3>RGLS - 0626175  </h3>
-          <p>Team &gt; Team Others</p>
+          <h3>RGLS - 1122034 </h3>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
-
+      <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o36f.webp" data-front="other.team-img/o36f.webp" data-back="other.team-img/o36b.webp" data-view="front" alt="RGLS -  0626271" />
+          <img src="streetwear-img/s18f.webp" data-front="streetwear-img/s18f.webp" data-back="streetwear-img/s18b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
-          <h3>RGLS -  0626271 </h3>
-          <p>Team &gt; Team Others</p>
+          <h3>RGLS - 1223094  </h3>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
-
+      <!-- Shirt 1 -->
        <div class="jersey-card" onclick="toggleJerseyView(this)">
         <div class="jersey-img-box">
-          <img src="other.team-img/o37f.webp" data-front="other.team-img/o37f.webp" data-back="other.team-img/o37b.webp" data-view="front" alt="RGLS - 0726044" />
+          <img src="streetwear-img/s19f.webp" data-front="streetwear-img/s19f.webp" data-back="streetwear-img/s19b.webp" data-view="front" alt="RGLS - 01260001" />
           <span class="view-badge">FRONT</span>
         </div>
         <div class="jersey-info">
-          <h3>RGLS - 0726044 </h3>
-          <p>Team &gt; Team Others</p>
+          <h3>RGLS - 0626008  </h3>
+          <p>Team &gt; Streetwear</p>
         </div>
       </div>
 
-       <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o38f.webp" data-front="other.team-img/o38f.webp" data-back="other.team-img/o38b.webp" data-view="front" alt="RGLS - 0826020" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0826020 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-       <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o39f.webp" data-front="other.team-img/o39f.webp" data-back="other.team-img/o39b.webp" data-view="front" alt="RGLS - 0826129" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0826129 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-       <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o40f.webp" data-front="other.team-img/o40f.webp" data-back="other.team-img/o40b.webp" data-view="front" alt="RGLS - 0826144" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0826144 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-       <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o41f.webp" data-front="other.team-img/o41f.webp" data-back="other.team-img/o41b.webp" data-view="front" alt="RGLS - 0826174" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0826174 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-       <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o42f.webp" data-front="other.team-img/o42f.webp" data-back="other.team-img/o42b.webp" data-view="front" alt="RGLS - 0826209" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0826209 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-       <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o43f.webp" data-front="other.team-img/o43f.webp" data-back="other.team-img/o43b.webp" data-view="front" alt="RGLS - 0826234" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0826234 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-       <div class="jersey-pelik" onclick="toggleJerseyView(this)">
-        <div class="jersey-pelik-box">
-          <img src="other.team-img/o44f.webp" data-front="other.team-img/o44f.webp" data-back="other.team-img/o44b.webp" data-view="front" alt="RGLS - 1026114" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 0926190 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-       <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o45f.webp" data-front="other.team-img/o45f.webp" data-back="other.team-img/o45b.webp" data-view="front" alt="RGLS - 1026114" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 1026114 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-       <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o46f.webp" data-front="other.team-img/o46f.webp" data-back="other.team-img/o46b.webp" data-view="front" alt="RGLS - 1026150" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 1026150 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
-
-       <div class="jersey-card" onclick="toggleJerseyView(this)">
-        <div class="jersey-img-box">
-          <img src="other.team-img/o47f.webp" data-front="other.team-img/o47f.webp" data-back="other.team-img/o47b.webp" data-view="front" alt="RGLS - 1126007" />
-          <span class="view-badge">FRONT</span>
-        </div>
-        <div class="jersey-info">
-          <h3>RGLS - 1126007 </h3>
-          <p>Team &gt; Team Others</p>
-        </div>
-      </div>
+      
 
 
 
@@ -1461,96 +1083,21 @@
     </div>
   </footer>
 
- <!-- Order Policy Modal -->
-  <div class="policy-modal" id="orderPolicyModal">
-    <div class="policy-modal-content">
-      <button class="policy-close" data-close="orderPolicyModal" aria-label="Close">&times;</button>
-      <div class="policy-header">
-        <h2>REGLES ORDER POLICY</h2>
-        <span>Regles Custom Jersey • Order Policy 2027</span>
-      </div>
-      <div class="policy-body">
-        <div class="policy-section">
-          <h3>1. DESIGN DETAILING</h3>
-          <p>Rujuk kepada poster Design Policy untuk proses ini.</p>
-        </div>
-
-        <div class="policy-section">
-          <h3>2. SUBMIT ORDER</h3>
-          <ol type="i">
-            <li>Setelah anda bersetuju dengan design yang telah designer REGLES siapkan, anda perlu menghantar butiran tempahan kepada teamsales REGLES seperti saiz dan bilangan baju. Anda perlu mengisi butiran mengikut cara yang teamsales kami jelaskan. Anda tidak dibenarkan melakukan sebarang penukaran selepas teamsales kami telah mengeluarkan notis detail order.</li>
-            <li>Harga keseluruhan tempahan adalah tidak termasuk dengan kos postage.</li>
-            <li>Tambahan tempahan selepas tempahan pertama siap akan dikira sebagai tempahan baru (duedate berbeza).</li>
-            <li>Deposit RM50 akan terbatal jika anda tidak meneruskan tempahan dalam masa 30 hari.</li>
-            <li>Tempahan tidak akan dihantar selagi baki bayaran tidak dijelaskan. Tempahan yang telah siap perlu diselesaikan baki bayaran selewat-lewatnya 14 hari. Tambahan caj sebanyak 50% dari jumlah baki akan dikenakan jika bayaran dilakukan selepas tempoh tersebut.</li>
-          </ol>
-        </div>
-
-        <div class="policy-section">
-          <h3>3. DEPOSIT 70%</h3>
-          <p>Anda perlu menjelaskan wang deposit sebanyak 70% daripada jumlah keseluruhan tempahan sebelum pihak REGLES teruskan proses production.</p>
-          <span class="policy-note">(PERHATIAN: Pihak kami tidak akan memulakan proses production sehingga deposit 70% telah dijelaskan.)</span>
-        </div>
-
-        <div class="policy-section">
-          <h3>4. PROSES PRODUCTION</h3>
-          <p>Proses production akan mengambil masa selama 7–10 hari bekerja. Sekiranya tempahan ingin disiapkan kurang daripada 7 hari bekerja (urgent job), caj tambahan sebanyak RM5/pcs akan dikenakan.</p>
-        </div>
-
-        <div class="policy-section">
-          <h3>5. PROSES PENGHANTARAN</h3>
-          <p>Selesaikan baki bayaran selewat-lewatnya 14 hari dari tarikh tempahan siap diterima. Penghantaran menggunakan courier Pos Laju untuk seluruh Malaysia.</p>
-        </div>
-
-        <div class="policy-section">
-          <h3>6. PROSES RETURN / REFUND</h3>
-          <p>Sila pastikan baju yang diterima adalah mengikut butiran tempahan yang telah anda lakukan seperti kuantiti baju, saiz, ejaan nama/nombor dan lain-lain. Sekiranya berlaku kesilapan atau defect, anda perlu memaklumkan kepada teamsales kami selewat-lewatnya 7 hari selepas baju diterima.</p>
-        </div>
-      </div>
-    </div>
+  <!-- Order Policy Modal -->
+<div class="policy-modal" id="orderPolicyModal">
+  <div class="policy-modal-content policy-modal-image">
+    <button class="policy-close" data-close="orderPolicyModal" aria-label="Close">&times;</button>
+    <img src="order policy.webp" alt="Regles Order Policy">
   </div>
+</div>
 
-  <!-- Design Policy Modal -->
-  <div class="policy-modal" id="designPolicyModal">
-    <div class="policy-modal-content">
-      <button class="policy-close" data-close="designPolicyModal" aria-label="Close">&times;</button>
-      <div class="policy-header">
-        <h2>REGLES DESIGN POLICY</h2>
-        <span>Regles Custom Jersey • Design Policy 2027</span>
-      </div>
-      <div class="policy-body">
-        <div class="policy-section">
-          <h3>1. DEPOSIT RM50</h3>
-          <p>Anda perlu menjelaskan wang deposit sebanyak RM50 untuk pihak REGLES meneruskan proses design. Pihak REGLES akan menolak wang deposit RM50 daripada jumlah keseluruhan tempahan.</p>
-        </div>
-
-        <div class="policy-section">
-          <h3>2. PROSES DESIGN</h3>
-          <p>Anda perlu mengisi butiran design mengikut arahan daripada teamsales REGLES. Proses design akan mengambil masa selama 2–4 hari bekerja bergantung kepada order semasa.</p>
-        </div>
-
-        <div class="policy-section">
-          <h3>3. MOCKUP PREVIEW</h3>
-          <p>Pihak REGLES hanya akan menyediakan (1) mockup preview sahaja. Sekiranya anda inginkan (2) mockup preview, anda perlu menjelaskan tambahan wang deposit sebanyak RM50; pihak REGLES akan menolak wang deposit RM50 daripada jumlah keseluruhan tempahan. Anda perlu mengesahkan mockup preview (1) terlebih dahulu (sebarang penukaran selepas pengesahan tidak dibenarkan) sebelum kami meneruskan dengan mockup preview yang seterusnya. Mockup preview tersebut hanya boleh dilakukan perubahan sebanyak 2 kali sahaja.</p>
-        </div>
-
-        <div class="policy-section">
-          <h3>4. PERUBAHAN DESIGN</h3>
-          <p>Sebarang perubahan kecil pada design seperti penukaran logo, tukar font, tukar sponsor, tambah logo, etc., hanya dibenarkan sebanyak 5 kali sahaja. Selebihnya akan dikenakan charge tambahan sebanyak RM50 pada setiap perubahan kecil atau perubahan besar seperti menukar keseluruhan design.</p>
-        </div>
-
-        <div class="policy-section">
-          <h3>5. LOGO REGLES</h3>
-          <p>Logo REGLES di dada kanan dan tag REGLES di bawah kiri adalah fixed dan tidak boleh dibuang. Sekiranya anda ingin membuang logo tersebut, charge tambahan sebanyak RM150 akan dikenakan.</p>
-        </div>
-
-        <div class="policy-section">
-          <h3>6. PENYEDIAAN LOGO</h3>
-          <p>Anda digalakkan menyediakan logo di dalam format 'vector' untuk dapatkan hasil yang lebih jelas dan berkualiti tinggi. Sekiranya tidak mempunyai logo dalam format vector, anda sekurangnya perlu menyediakan logo dalam format 'png' atau 'jpg' yang beresolusi tinggi untuk mendapatkan hasil yang memuaskan.</p>
-        </div>
-      </div>
-    </div>
+<!-- Design Policy Modal -->
+<div class="policy-modal" id="designPolicyModal">
+  <div class="policy-modal-content policy-modal-image">
+    <button class="policy-close" data-close="designPolicyModal" aria-label="Close">&times;</button>
+    <img src="design policy.webp" alt="Regles Design Policy">
   </div>
+</div>
   <!-- Floating WhatsApp Widget -->
   <div class="wa-float-container" id="waWidget">
     <div class="wa-popup" id="waPopup">
@@ -1564,17 +1111,17 @@
 
       <div class="wa-popup-list">
         <!-- Team Sales 1: Syazwan -->
-        <a href="https://wa.me/60193426243?text=Salam%20Regles%20Syazwan,%20saya%20nak%20tanya%20tentang%20custom%20jersey." onclick="trackWhatsAppClick(event, 'Regles Syazwan', this.href)" target="_blank" rel="noopener" class="wa-agent-btn">
+        <a href="https://wa.me/60193426243?text=Salam/Hi%20Regles%20Syazwan.Boleh%20saya%20nak%20tanya%20berkenaan%20jersi%20sublimation?[OG]." onclick="trackWhatsAppClick(event, 'Regles Syazwan', this.href)" target="_blank" rel="noopener" class="wa-agent-btn">
           <img src="ws wan.webp" alt="Regles Syazwan - 019 342 6243" />
         </a>
 
         <!-- Team Sales 2: Nasrul -->
-        <a href="https://wa.me/601161046136?text=Salam%20Regles%20Nasrul,%20saya%20nak%20tanya%20tentang%20custom%20jersey." onclick="trackWhatsAppClick(event, 'Regles Nasrul', this.href)" target="_blank" rel="noopener" class="wa-agent-btn">
+        <a href="https://wa.me/601161046136?text=Salam/Hi%20Regles%20Nasrul.Boleh%20saya%20nak%20tanya%20berkenaan%20jersi%20sublimation?[OG]." onclick="trackWhatsAppClick(event, 'Regles Nasrul', this.href)" target="_blank" rel="noopener" class="wa-agent-btn">
           <img src="ws loh.webp" alt="Regles Nasrul - 011 6104 6136" />
         </a>
 
         <!-- Team Sales 3: Akid -->
-        <a href="https://wa.me/601127357561?text=Salam%20Regles%20Akid,%20saya%20nak%20tanya%20tentang%20custom%20jersey." onclick="trackWhatsAppClick(event, 'Regles Akid', this.href)" target="_blank" rel="noopener" class="wa-agent-btn">
+        <a href="https://wa.me/601127357561?text=Salam/Hi%20Regles%20Akid.Boleh%20saya%20nak%20tanya%20berkenaan%20jersi%20sublimation?[OG]." onclick="trackWhatsAppClick(event, 'Regles Akid', this.href)" target="_blank" rel="noopener" class="wa-agent-btn">
           <img src="ws akid.webp" alt="Regles Akid - 011 2735 7561" />
         </a>
       </div>
